@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dining — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col justify-between pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Top Bar -->
+      <header class="px-page-margin pt-4 pb-3 flex items-center justify-between gap-3">
+        <a href="../address-book/AddressBook.html" aria-label="Change location" class="flex items-center gap-1.5 min-w-0 hover:opacity-80">
+          <span class="material-symbols-outlined text-xl text-on-primary-soft shrink-0">location_on</span>
+          <h1 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">25-B, Anonymous Nagar</h1>
+          <span class="material-symbols-outlined text-xl text-ink-2 shrink-0">keyboard_arrow_down</span>
+        </a>
+
+        <a href="../profile/Profile.html" aria-label="Open user profile" class="shrink-0 rounded-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv-9pwLt0fbGmVv6rbSz2TMmWOfxQXigU1tlTsx6sHTD38OjPCfU5NhlSoPcESOKXWVDYzl7kA8w0Jt9w7WP9kQB1c7dL8c9x19ybr3wmXkDzHbRJn8ud9B-VQsbdj_hYVqGzKMjjoJaEvZBTlKztZLJAzITB925XIlfAEe_lfqUBMar1g54iccl7WWHUcNKXMu11Orqxyq7FeG5gJqO6R_0d9TUFWzXB--XHnInamVgGWEw" alt="Account avatar" class="w-9 h-9 rounded-full object-cover border border-line">
+        </a>
+      </header>
+
+      <main class="px-page-margin flex flex-col gap-4">
+        <!-- Search Bar -->
+        <a href="../search-results/SearchResults.html" aria-label="Search dining spots" class="flex items-center rounded-full bg-surface-2 border border-line px-3.5 py-2.5 gap-2.5 hover:border-ink-2">
+          <span class="material-symbols-outlined text-xl text-ink-2 shrink-0">search</span>
+          <span class="flex-1 font-body text-body-md text-ink-2 truncate">Search restaurants for dine-in...</span>
+        </a>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" class="rounded-full bg-inverse text-on-inverse px-3.5 py-1.5 font-label text-label-md shrink-0">Book a Table</button>
+          <button type="button" class="rounded-full border border-line bg-surface px-3.5 py-1.5 font-label text-label-md text-ink shrink-0">Flat 20% OFF</button>
+          <button type="button" class="rounded-full border border-line bg-surface px-3.5 py-1.5 font-label text-label-md text-ink shrink-0">Outdoor</button>
+        </div>
+
+        <!-- Dining Spots -->
+        <section class="flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-ink" data-design-text-token="title-lg">Popular dining spots</h2>
+
+          <article class="rounded-xl bg-surface border border-line p-3 shadow-sm flex flex-col gap-3">
+            <div class="relative h-40 w-full rounded-md overflow-hidden bg-surface-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4UrMdXz8SKXd4x_fPR5c0tZlCL1zB-bNirtckbSBeUiPpZ8fiNAGFMDPfE6Xqlq-nwlVzR0u1Mw5gVnkg5LWDkIqp9T3lp1pZaMnxfMTQsZ1wS-QEceJyTafVGuiOiwryDOfSPHaaeFwbTftb5MI-a4VLY2ajSPhsA34BmJFtpuQ9Pr33Y7MLyF8KzXlEpCRWrS3vI_el318Tc1Qeb0hWKPRgEpOeDGxNIBe6X8GWfhPYudS4-ohFSnI7hA" alt="Behrouz Royal Kitchen" class="w-full h-full object-cover">
+              <span class="absolute top-2.5 left-2.5 rounded-full bg-inverse/85 text-on-inverse px-2.5 py-1 font-label text-label-sm tabular-nums">Flat 20% OFF on bill</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-1">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Behrouz Royal Kitchen</h3>
+                <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Indiranagar · 1.8 km · ₹1,200 for two</p>
+              </div>
+              <button type="button" class="book-btn rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md shrink-0 hover:opacity-90">
+                Book
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-surface border border-line p-3 shadow-sm flex flex-col gap-3">
+            <div class="relative h-40 w-full rounded-md overflow-hidden bg-surface-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgAAqATi9h2qr5m4SeZCCmUOwvJo2J7yXLoJEhQ4POI243tBlXyXfyVg3oH-RUNekCblba9hmOsTdPv3xgne8Dy_xeTwNMcJWk7OSwQhLMESmHIHoRNLlpwzlgt_lKeEJ9EKeTUtVsyrqcyosT0ZFDjVq8aEHkdNAUN8jQQpKpZwTWIe18VTdXp6v4dAPmeM4MFE5Fw_P8y4on3uL5XpIiws5inppwhRLTpCMvjWj8Oe78dTI" alt="The Wrap Bistro" class="w-full h-full object-cover">
+              <span class="absolute top-2.5 left-2.5 rounded-full bg-inverse/85 text-on-inverse px-2.5 py-1 font-label text-label-sm tabular-nums">15% OFF with Pro</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-1">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">The Wrap Bistro</h3>
+                <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">JP Nagar · 1.2 km · ₹800 for two</p>
+              </div>
+              <button type="button" class="book-btn rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md shrink-0 hover:opacity-90">
+                Book
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface border-t border-line px-4 py-2 grid grid-cols-4 gap-1 z-20">
+      <a href="../food-delivery-home/FoodDeliveryHome.html" class="flex flex-col items-center gap-0.5 text-ink-2 py-1 hover:text-ink">
+        <span class="material-symbols-outlined text-xl">two_wheeler</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+      </a>
+      <a href="../dining/Dining.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-on-primary-soft py-1">
+        <span class="material-symbols-outlined text-xl">restaurant</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dining</span>
+      </a>
+      <a href="../offers/Offers.html" class="flex flex-col items-center gap-0.5 text-ink-2 py-1 hover:text-ink">
+        <span class="material-symbols-outlined text-xl">local_offer</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Offers</span>
+      </a>
+      <a href="../money/Money.html" class="flex flex-col items-center gap-0.5 text-ink-2 py-1 hover:text-ink">
+        <span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Money</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    document.querySelectorAll('.book-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Booked';
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-primary-soft', 'text-on-primary-soft');
+      });
+    });
+  </script>
+
+
+</body></html>

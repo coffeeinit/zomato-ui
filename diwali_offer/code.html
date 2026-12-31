@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diwali Offer — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes offerPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes sparkleFall {
+      0% { transform: translateY(-20px) translateX(0) scale(0.85); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(880px) translateX(-14px) scale(1.1); opacity: 0; }
+    }
+    .offer-card-enter { animation: offerPopIn 220ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .festive-particle {
+      position: absolute;
+      top: -24px;
+      pointer-events: none;
+      animation: sparkleFall linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .offer-card-enter, .festive-particle { animation: none; opacity: 0.6; }
+    }
+  </style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-background overflow-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Blurred Home Background Preview -->
+    <div aria-hidden="true" class="px-page-margin pt-4 flex flex-col gap-4 select-none pointer-events-none">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-xl text-on-primary-soft">location_on</span>
+          <span class="font-title text-title-md text-ink">25-B, Anonymous Nagar</span>
+        </div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv-9pwLt0fbGmVv6rbSz2TMmWOfxQXigU1tlTsx6sHTD38OjPCfU5NhlSoPcESOKXWVDYzl7kA8w0Jt9w7WP9kQB1c7dL8c9x19ybr3wmXkDzHbRJn8ud9B-VQsbdj_hYVqGzKMjjoJaEvZBTlKztZLJAzITB925XIlfAEe_lfqUBMar1g54iccl7WWHUcNKXMu11Orqxyq7FeG5gJqO6R_0d9TUFWzXB--XHnInamVgGWEw" alt class="w-9 h-9 rounded-full object-cover border border-line">
+      </div>
+      <div class="rounded-full bg-surface-2 border border-line px-3.5 py-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl text-ink-2">search</span>
+        <span class="font-body text-body-md text-ink-2">Search for restaurant or a dish...</span>
+      </div>
+      <div class="h-44 rounded-lg overflow-hidden bg-inverse">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlOcm6NLJdwD9i5B9YxanBNrCNdV4SjlRXYbc21OWY2Xzm8oCJdkgnPZMVpUsT1v7YJc-rsxipzQ3p1coed2LmcqqiJrPXx5tkxghT4F6B_pO9wHLUM2TRkhMGkmu7Ek_em04ZKzo4yLybwrMlgzTWGm7lhRBExOCadZWaKNqsgQG7FGE2gMDuyeTjOraMXNDsD8ba_8gHfvtotAraswYirdtd1e21aItdXhCIHDUWjDA1NyBCVg" alt class="w-full h-full object-cover">
+      </div>
+      <div class="grid grid-cols-4 gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7SRNZuUzO2TRXz3biu8H-7xCG_STeJmJhwGsPlxi6yaiLG2udBFo-smvCh5pQocCT2sZ6ppiF3FjMvoVVymQkUp0gQIRQB1V5qfGrTDWHc6RMyS-9MxMEAsmT5JkBZj1i5mqB7ctrtUM-gawRp2yM4N58FiyBFrET_9OtwR5tz8GZtKyjJDTQFjKYBUNXogmRQ4jvjy4GIk908nbH9gkm3ChJXWaOTAj849SYQmMHnMw" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCEINJhuwa8-pgGQrHR_B0_yzcR11x7uG1F-BOoXDr08sVeBpDKIcaPJd6SFnifo5wzB0mQs-37gR7RybKvc0US8KmnLdVlQ-DCvgSi9V8XTYhwd3o5AApi81VSUZHbIY0SiSjBeP95LD0q5JisMTP5aypoicSSongJlel489YApcmv7C6Ds8SI5LsbC_jfe9EDbY1DI2BZXlCFr0jxeHC2FjSaYNsaTLiXZg13CQfi8iimA" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo7cy3-eUY5LSkyaNr7rrbGnjQFnNp4nPfTB2KpbX-4HkieEwggn4jhuytS4UQS0y-av4uknm9dFZgwaJe_DGHoPPwLHkQrP0O6UjXXbh4Ov2lJEQl8ZVY0ExNXrYA-Ji0-DxPab42nwzQdqD6CZ3K2_XxLutUziDe3uuGH7EmMqYTF23g5R1ZUw01AweirpARig5KTCg1P8ZX9aJ4p948tFiCADmkbmZgnO8PTFfqZR45" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtDFC55E65PauOjw2TebXhY1caFSNyONIMm93Xp98n0FPqbKnaomwlvGKGRfE6oaWwwsUk5_ryt-XFLMtaZU3tKCGsvoY591zllCpVDAFOvA7JMQT-MrcSmpJT7zf42febaTsJXOMdpZKExOLdfQw6bpy_Y9dKld-6MorevBW3FQOz4brhIbE0EuO--4xLvvPVVaZnxcgm8Rrym0TgcMig_zUX7qVbp15aRfLnCDqS64qEPvc" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+      </div>
+      <div class="rounded-lg border border-line bg-surface p-3 flex flex-col gap-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4UrMdXz8SKXd4x_fPR5c0tZlCL1zB-bNirtckbSBeUiPpZ8fiNAGFMDPfE6Xqlq-nwlVzR0u1Mw5gVnkg5LWDkIqp9T3lp1pZaMnxfMTQsZ1wS-QEceJyTafVGuiOiwryDOfSPHaaeFwbTftb5MI-a4VLY2ajSPhsA34BmJFtpuQ9Pr33Y7MLyF8KzXlEpCRWrS3vI_el318Tc1Qeb0hWKPRgEpOeDGxNIBe6X8GWfhPYudS4-ohFSnI7hA" alt class="w-full h-36 rounded-md object-cover">
+        <span class="font-title text-title-md text-ink">Behrouz Biryani</span>
+      </div>
+    </div>
+
+    <!-- Full-Screen Blurred Backdrop + Falling Sparkles + Festive Offer Popup Card -->
+    <div class="fixed inset-0 z-30 max-w-md mx-auto bg-inverse/45 backdrop-blur-md flex flex-col items-center justify-center p-page-margin gap-4 overflow-hidden">
+      <!-- Falling Golden Sparkles Layer -->
+      <div aria-hidden="true" class="pointer-events-none fixed inset-0 max-w-md mx-auto overflow-hidden">
+        <span class="festive-particle material-symbols-outlined text-tertiary text-sm" style="left: 10%; animation-duration: 6.2s; animation-delay: 0s;">auto_awesome</span>
+        <span class="festive-particle material-symbols-outlined text-tertiary text-base" style="left: 26%; animation-duration: 7.6s; animation-delay: 1.1s;">auto_awesome</span>
+        <span class="festive-particle material-symbols-outlined text-on-inverse/75 text-xs" style="left: 44%; animation-duration: 5.9s; animation-delay: 2.2s;">auto_awesome</span>
+        <span class="festive-particle material-symbols-outlined text-tertiary text-base" style="left: 62%; animation-duration: 7.1s; animation-delay: 0.6s;">auto_awesome</span>
+        <span class="festive-particle material-symbols-outlined text-on-inverse/70 text-sm" style="left: 78%; animation-duration: 6.4s; animation-delay: 1.7s;">auto_awesome</span>
+        <span class="festive-particle material-symbols-outlined text-tertiary text-base" style="left: 90%; animation-duration: 7.9s; animation-delay: 0.8s;">auto_awesome</span>
+      </div>
+
+      <article role="dialog" aria-modal="true" aria-labelledby="diwali-title" class="relative z-10 offer-card-enter w-full rounded-xl bg-surface border border-line overflow-hidden shadow-lg flex flex-col">
+        <!-- Large Unobstructed Festive Hero -->
+        <div class="relative h-64 bg-surface-2 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAO71Vs8jbEBduyTPgYrPEMQU5FQ4eEdX90EOhZSdx3PNo9NoH6hBmMfUnN1QckFLN3MpiafVwqkwmb6LBDIGJ7hHaa1iDk_W-gCun8FdDkK0jkiBX7wiFwvkFDmfDnzvBmkwC-U8ku3arjm6QeotklZBCMUxGKPIGGGeuqBcyNa2iaewwCOwiyIHNGcxgHkxvgP_8GIIibK1Az1izcySBGoO12XHhE6wk9tURAACgTXlbW6ylI5soWLtOKRWs" alt="Golden Diwali mithai sweets box with glowing diyas" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Concise Offer Details + Code -->
+        <div class="p-5 flex flex-col gap-3.5">
+          <div class="flex flex-col gap-0.5">
+            <p class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">Free delivery · Orders above ₹399</p>
+            <h1 id="diwali-title" class="font-headline text-headline-lg text-ink tabular-nums" data-design-text-token="headline-lg">Flat ₹125 OFF Mithai</h1>
+          </div>
+
+          <div class="rounded-md bg-surface-2 border border-line px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="font-headline text-headline-md text-ink tracking-wide" data-design-text-token="headline-md">DIWALI125</span>
+            </div>
+            <button id="copy-diwali" type="button" class="inline-flex items-center gap-1 rounded-full bg-primary-soft px-3.5 py-1.5 font-label text-label-md text-on-primary-soft hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-md">Copy</span>
+            </button>
+          </div>
+
+          <a href="../restaurant-view/RestaurantView.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 text-center font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Explore Kaju Katli</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Festive Card Switcher -->
+      <nav aria-label="Switch festive offer" class="relative z-10 flex items-center gap-2">
+        <a href="../offer-christmas/ChristmasOffer.html" class="rounded-full bg-inverse/70 text-on-inverse px-3 py-1 font-label text-label-sm hover:bg-inverse" data-design-text-token="label-sm">Christmas</a>
+        <a href="DiwaliOffer.html" aria-current="page" class="rounded-full bg-surface text-ink px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Diwali</a>
+        <a href="../offer-newyear/NewYearOffer.html" class="rounded-full bg-inverse/70 text-on-inverse px-3 py-1 font-label text-label-sm hover:bg-inverse" data-design-text-token="label-sm">New Year</a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('copy-diwali').addEventListener('click', function () {
+      this.innerHTML = '<span class="material-symbols-outlined text-base" aria-hidden="true">check</span><span data-design-text-token="label-md">Copied!</span>';
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourites — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-3 flex items-center justify-between gap-3">
+      <a href="../profile/Profile.html" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-ink hover:bg-surface-2 shrink-0">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-ink" data-design-text-token="title-md">Favourites</h1>
+      <span id="fav-count" class="rounded-full bg-primary-soft text-on-primary-soft px-2.5 py-0.5 font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">3 saved</span>
+    </header>
+
+    <!-- Saved Restaurants -->
+    <main class="px-page-margin py-4 flex-1 flex flex-col gap-3">
+      <!-- Card 1 -->
+      <article class="fav-card rounded-xl bg-surface border border-line p-3 shadow-sm flex flex-col gap-3">
+        <div class="relative h-40 w-full rounded-md overflow-hidden bg-surface-2">
+          <a href="../restaurant-view/RestaurantView.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgAAqATi9h2qr5m4SeZCCmUOwvJo2J7yXLoJEhQ4POI243tBlXyXfyVg3oH-RUNekCblba9hmOsTdPv3xgne8Dy_xeTwNMcJWk7OSwQhLMESmHIHoRNLlpwzlgt_lKeEJ9EKeTUtVsyrqcyosT0ZFDjVq8aEHkdNAUN8jQQpKpZwTWIe18VTdXp6v4dAPmeM4MFE5Fw_P8y4on3uL5XpIiws5inppwhRLTpCMvjWj8Oe78dTI" alt="Faasos - Wraps, Rolls &amp; Shawarma" class="w-full h-full object-cover">
+          </a>
+          <button type="button" aria-label="Remove Faasos from favourites" class="fav-remove absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-surface border border-line shadow-sm flex items-center justify-center text-danger hover:bg-surface-2">
+            <span class="material-symbols-outlined text-xl">favorite</span>
+          </button>
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-surface border border-line px-2.5 py-0.5 font-label text-label-sm text-ink tabular-nums" data-design-text-token="label-sm">30-35 mins</span>
+        </div>
+
+        <a href="../restaurant-view/RestaurantView.html" class="flex items-center justify-between gap-2 px-1">
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Faasos - Wraps, Rolls &amp; Shawarma</h2>
+            <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Rolls, Wraps, Fast Food · JP Nagar</p>
+          </div>
+          <span class="rounded-full bg-primary-soft text-on-primary-soft px-2 py-0.5 font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4.4 ★</span>
+        </a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="fav-card rounded-xl bg-surface border border-line p-3 shadow-sm flex flex-col gap-3">
+        <div class="relative h-40 w-full rounded-md overflow-hidden bg-surface-2">
+          <a href="../restaurant-view/RestaurantView.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4UrMdXz8SKXd4x_fPR5c0tZlCL1zB-bNirtckbSBeUiPpZ8fiNAGFMDPfE6Xqlq-nwlVzR0u1Mw5gVnkg5LWDkIqp9T3lp1pZaMnxfMTQsZ1wS-QEceJyTafVGuiOiwryDOfSPHaaeFwbTftb5MI-a4VLY2ajSPhsA34BmJFtpuQ9Pr33Y7MLyF8KzXlEpCRWrS3vI_el318Tc1Qeb0hWKPRgEpOeDGxNIBe6X8GWfhPYudS4-ohFSnI7hA" alt="Behrouz Biryani" class="w-full h-full object-cover">
+          </a>
+          <button type="button" aria-label="Remove Behrouz Biryani from favourites" class="fav-remove absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-surface border border-line shadow-sm flex items-center justify-center text-danger hover:bg-surface-2">
+            <span class="material-symbols-outlined text-xl">favorite</span>
+          </button>
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-surface border border-line px-2.5 py-0.5 font-label text-label-sm text-ink tabular-nums" data-design-text-token="label-sm">35-40 mins</span>
+        </div>
+
+        <a href="../restaurant-view/RestaurantView.html" class="flex items-center justify-between gap-2 px-1">
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Behrouz Biryani</h2>
+            <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Biryani, Mughlai, Kebabs · Indiranagar</p>
+          </div>
+          <span class="rounded-full bg-primary-soft text-on-primary-soft px-2 py-0.5 font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4.7 ★</span>
+        </a>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="fav-card rounded-xl bg-surface border border-line p-3 shadow-sm flex flex-col gap-3">
+        <div class="relative h-40 w-full rounded-md overflow-hidden bg-surface-2">
+          <a href="../restaurant-view/RestaurantView.html" class="block w-full h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ9Hn95HegkOIUIYP-Veu5pwjI7MbfuZJpCMBIbw8ph3_7kBNaaPzEae-gf2PaC_g-LwKECkrhD-RDkublmJGNqPF5765nHdryh6FO6Hs3MevdEs1sC3ugdO4cjOHIfClq-fd8AYlQu6TA917a4_3OMzrvM7yCRZnQlSbrSu7sT6aOaBefoyHP1zppJ9qi0CVgOv4iBardZNT_8f4ckrX8zQ8KJTJO3o8PhXKpJPVzvJ0vhQ" alt="Shiv Vilash Dabeli &amp; Vadapav" class="w-full h-full object-cover">
+          </a>
+          <button type="button" aria-label="Remove Shiv Vilash Dabeli from favourites" class="fav-remove absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-surface border border-line shadow-sm flex items-center justify-center text-danger hover:bg-surface-2">
+            <span class="material-symbols-outlined text-xl">favorite</span>
+          </button>
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-surface border border-line px-2.5 py-0.5 font-label text-label-sm text-ink tabular-nums" data-design-text-token="label-sm">25 mins</span>
+        </div>
+
+        <a href="../restaurant-view/RestaurantView.html" class="flex items-center justify-between gap-2 px-1">
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Shiv Vilash Dabeli &amp; Vadapav</h2>
+            <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Street Food, Chaat · Ambika Nagar</p>
+          </div>
+          <span class="rounded-full bg-primary-soft text-on-primary-soft px-2 py-0.5 font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4.6 ★</span>
+        </a>
+      </article>
+
+      <!-- Empty State -->
+      <div id="empty-favs" hidden class="rounded-xl bg-surface border border-line p-8 flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-surface-2 flex items-center justify-center text-ink-2">
+          <span class="material-symbols-outlined text-2xl">favorite</span>
+        </div>
+        <p class="font-title text-title-md text-ink" data-design-text-token="title-md">No favourites yet</p>
+        <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Tap the heart on any restaurant to save it here.</p>
+        <a href="../food-delivery-home/FoodDeliveryHome.html" class="mt-1 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-md">Explore Restaurants</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const countEl = document.getElementById('fav-count');
+      const emptyEl = document.getElementById('empty-favs');
+      document.querySelectorAll('.fav-remove').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.fav-card');
+          card.hidden = true;
+          const remaining = document.querySelectorAll('.fav-card:not([hidden])').length;
+          countEl.textContent = `${remaining} saved`;
+          emptyEl.hidden = remaining > 0;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant View — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes cartSlideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .cart-rise-enter {
+      animation: cartSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cart-rise-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Minimal Sticky Top Bar -->
+      <header class="sticky top-0 z-20 bg-surface px-page-margin py-2.5 flex items-center justify-between gap-2">
+        <a href="../food-delivery-home/FoodDeliveryHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2 shrink-0">
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+        </a>
+
+        <span class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Faasos</span>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="toggleFav(this)" aria-label="Save restaurant" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2">
+            <span class="material-symbols-outlined text-xl">favorite_border</span>
+          </button>
+          <button type="button" aria-label="Share restaurant" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2">
+            <span class="material-symbols-outlined text-xl">share</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Full-Bleed End-to-End Restaurant Hero -->
+      <section aria-label="Restaurant details" class="bg-surface border-b border-line">
+        <div class="h-44 w-full overflow-hidden bg-surface-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgAAqATi9h2qr5m4SeZCCmUOwvJo2J7yXLoJEhQ4POI243tBlXyXfyVg3oH-RUNekCblba9hmOsTdPv3xgne8Dy_xeTwNMcJWk7OSwQhLMESmHIHoRNLlpwzlgt_lKeEJ9EKeTUtVsyrqcyosT0ZFDjVq8aEHkdNAUN8jQQpKpZwTWIe18VTdXp6v4dAPmeM4MFE5Fw_P8y4on3uL5XpIiws5inppwhRLTpCMvjWj8Oe78dTI" alt="Faasos - Wraps, Rolls &amp; Shawarma" class="w-full h-full object-cover">
+        </div>
+        <div class="px-page-margin py-4 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h1 class="font-title text-title-lg text-ink text-balance" data-design-text-token="title-lg">Faasos - Wraps, Rolls &amp; Shawarma</h1>
+              <p class="font-body text-body-sm text-ink-2 mt-0.5" data-design-text-token="body-sm">Rolls, Wraps, Fast Food</p>
+            </div>
+            <span class="inline-flex items-center gap-1 rounded-full bg-primary-soft text-on-primary-soft px-2.5 py-1 font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+              4.4 ★
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2 font-body text-body-sm tabular-nums">
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-xl text-ink-2" aria-hidden="true">schedule</span>
+              <span>30-35 mins</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-xl text-ink-2" aria-hidden="true">location_on</span>
+              <span>JP Nagar, Bengaluru</span>
+            </span>
+          </div>
+
+          <div role="region" aria-label="Restaurant offer" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="rounded-md bg-primary-soft px-3 py-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-xl text-on-primary-soft shrink-0" aria-hidden="true">sell</span>
+            <p class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">50% OFF up to ₹100 · Free delivery on ₹199+</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content -->
+      <main class="px-page-margin py-4 flex flex-col gap-3">
+        <!-- Recommended Header -->
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-lg text-ink" data-design-text-token="title-lg">Recommended</h2>
+          <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">5 items</span>
+        </div>
+
+        <ul class="flex flex-col gap-3">
+          <!-- Item 1 -->
+          <li onclick="openIngredientSheet(&#39;chicken-tikka&#39;)" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex items-start justify-between gap-3 cursor-pointer hover:border-ink-2/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-xl text-on-primary-soft shrink-0" aria-hidden="true">star</span>
+                  <span class="font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">Bestseller</span>
+                </div>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-ink-2">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">info</span>
+                  <span>Ingredients</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Classic Chicken Tikka Wrap</h3>
+              <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Char-grilled chicken tikka, mint chutney, pickled onions, flaky paratha.</p>
+              <span class="font-title text-title-md text-ink tabular-nums pt-1" data-design-text-token="title-md">₹199</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJKMUPM7u4ydwmBiuf7jqgcnd1eNF7B0l7UhJ_Tpst2brJA2uQSUtTUQAQixkKCxf4GdwBS2ZxxxNiz4VJz9XvFUHoJGVcWpf8d2EAJ4bKnq7tASN1FKkFPe0CNvvUCv5zKzd-SvgsA-fkIoKVvdaAbICAEPWmIjnrsU2UD8_LqOYhQTP7Lq8aZRdz8lob_IGpUUzIar92H9eXIoDBPWwxYk1ulKzBuvbXSNd1YHjXqNt4cuKYx48ZfxHz" alt="Classic Chicken Tikka Wrap" class="w-24 h-24 rounded-md object-cover border border-line">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="event.stopPropagation(); addItem(199, this)" class="w-full rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Item 2 -->
+          <li onclick="openIngredientSheet(&#39;falafel-roll&#39;)" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex items-start justify-between gap-3 cursor-pointer hover:border-ink-2/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <div class="flex items-center justify-end">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-ink-2">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">info</span>
+                  <span>Ingredients</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Double Cheese Falafel Roll</h3>
+              <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Crispy herb falafel, melted cheddar, red cabbage slaw, garlic tahini.</p>
+              <span class="font-title text-title-md text-ink tabular-nums pt-1" data-design-text-token="title-md">₹169</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDL0Fc88Q9EblpAkjIvv_P3zCJGFHBEOf82bx9GEoyZZD_0C_KtkVG-83wWPL1mbSiaLWkXuUFhMsJiyS0QiVQ-01Khgmkz7RhEZHoJdP__fBYdq981oiWbNe0oHWHevA5bPD4NvpQRoxVAWoQfcB5yQi-sHVo9e0AS1hU8ZnwAYJfD85vtBqVMO1u3kqRquSOfNJK2Vn4dPQx6xu-n-BxyYuCAKwpE90xWwT4eOfhN3i_Hl-bK0vBE5a7U" alt="Double Cheese Falafel Roll" class="w-24 h-24 rounded-md object-cover border border-line">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="event.stopPropagation(); addItem(169, this)" class="w-full rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Item 3 -->
+          <li onclick="openIngredientSheet(&#39;paneer-roll&#39;)" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex items-start justify-between gap-3 cursor-pointer hover:border-ink-2/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <div class="flex items-center justify-end">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-ink-2">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">info</span>
+                  <span>Ingredients</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Paneer Bhuna Kathi Roll</h3>
+              <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Smoked cottage cheese cubes, roasted bell peppers, tangy bhuna masala.</p>
+              <span class="font-title text-title-md text-ink tabular-nums pt-1" data-design-text-token="title-md">₹179</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhgr1gAsJOCxu1tJxnh7bZ1Jwtv7D43LPQEG9xQHQhfE2f9zJIwA_LoasRSx5WkpJEZvT79kGcOFBM2qccOUxLfxAhw12sMDkzhVa6yAVvnrEXP6BhGauy1B29F3FIb1rTdZpRxy-Trk9_cOculnNODg-a__zWPBNG0mco4k8N48OJDXjh-mrMFk5MMPozk3yctrDBhj9EV6gEk9NONUlsallAMrCGAUuaRWRVCVqTOPDukGOLYIgnHE4" alt="Paneer Bhuna Kathi Roll" class="w-24 h-24 rounded-md object-cover border border-line">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="event.stopPropagation(); addItem(179, this)" class="w-full rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Item 4 -->
+          <li onclick="openIngredientSheet(&#39;peri-peri-shawarma&#39;)" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex items-start justify-between gap-3 cursor-pointer hover:border-ink-2/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <div class="flex items-center justify-end">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-ink-2">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">info</span>
+                  <span>Ingredients</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Smoked Peri-Peri Shawarma</h3>
+              <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Spiced rotisserie chicken, peri-peri glaze, garlic toum, crisp fries.</p>
+              <span class="font-title text-title-md text-ink tabular-nums pt-1" data-design-text-token="title-md">₹219</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeDbhELNfxqfZuetzsP5S8sk9cOFMaDgf2wWjzg2oI2Ogg70WrKtVX0Py5ubyD7wx3LmLYdx4knGB6bJI9SSBDaCql65gqRGh0TQ5FKQU1PN0p7_Pj8-iYpke4XZT9BnG6OricmXTtizCV7VgoKOApmCWjYQjNOVx-gNWiuwsRlK3qwxpZdzwjtoLF-WaSoMe-l5uXV-V1brRygoLvcFH00e9d7z6CQeWzd_8_QTyNAI9CGYIz" alt="Smoked Peri-Peri Shawarma" class="w-24 h-24 rounded-md object-cover border border-line">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="event.stopPropagation(); addItem(219, this)" class="w-full rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Item 5 -->
+          <li onclick="openIngredientSheet(&#39;veg-masala-wrap&#39;)" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex items-start justify-between gap-3 cursor-pointer hover:border-ink-2/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <div class="flex items-center justify-end">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-ink-2">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">info</span>
+                  <span>Ingredients</span>
+                </span>
+              </div>
+              <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Crispy Veg Masala Wrap</h3>
+              <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Spiced potato patty, shredded lettuce, chipotle mayo, toasted tortilla.</p>
+              <span class="font-title text-title-md text-ink tabular-nums pt-1" data-design-text-token="title-md">₹149</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo7cy3-eUY5LSkyaNr7rrbGnjQFnNp4nPfTB2KpbX-4HkieEwggn4jhuytS4UQS0y-av4uknm9dFZgwaJe_DGHoPPwLHkQrP0O6UjXXbh4Ov2lJEQl8ZVY0ExNXrYA-Ji0-DxPab42nwzQdqD6CZ3K2_XxLutUziDe3uuGH7EmMqYTF23g5R1ZUw01AweirpARig5KTCg1P8ZX9aJ4p948tFiCADmkbmZgnO8PTFfqZR45" alt="Crispy Veg Masala Wrap" class="w-24 h-24 rounded-md object-cover border border-line">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="event.stopPropagation(); addItem(149, this)" class="w-full rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <!-- Ingredient Sheet Backdrop -->
+    <div id="ingredient-backdrop" hidden aria-hidden="true" onclick="closeIngredientSheet()" class="fixed inset-0 bg-inverse/40 z-30"></div>
+
+    <!-- Rising-from-Bottom Product Ingredients Drawer -->
+    <section id="ingredient-drawer" hidden role="dialog" aria-modal="true" aria-label="Dish ingredients" aria-hidden="true" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 rounded-t-xl bg-surface border-t border-line shadow-lg">
+      <div class="px-page-margin pt-2.5 pb-5 flex flex-col gap-3.5">
+        <div class="w-10 h-1 rounded-full bg-line mx-auto" aria-hidden="true"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="ing-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDJKMUPM7u4ydwmBiuf7jqgcnd1eNF7B0l7UhJ_Tpst2brJA2uQSUtTUQAQixkKCxf4GdwBS2ZxxxNiz4VJz9XvFUHoJGVcWpf8d2EAJ4bKnq7tASN1FKkFPe0CNvvUCv5zKzd-SvgsA-fkIoKVvdaAbICAEPWmIjnrsU2UD8_LqOYhQTP7Lq8aZRdz8lob_IGpUUzIar92H9eXIoDBPWwxYk1ulKzBuvbXSNd1YHjXqNt4cuKYx48ZfxHz" alt class="w-16 h-16 rounded-md object-cover border border-line shrink-0">
+            <div class="min-w-0">
+              <h2 id="ing-name" class="font-title text-title-lg text-ink truncate" data-design-text-token="title-lg">Classic Chicken Tikka Wrap</h2>
+              <span id="ing-price" class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">₹199</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeIngredientSheet()" aria-label="Close ingredients" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-ink hover:bg-surface-2 shrink-0">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <p id="ing-desc" class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm"></p>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Ingredients</span>
+          <ul id="ing-list" class="flex flex-wrap gap-2"></ul>
+        </div>
+
+        <p id="ing-allergen" class="font-body text-body-sm text-ink-2 rounded-md bg-surface-2 px-3 py-2" data-design-text-token="body-sm"></p>
+
+        <button type="button" id="ing-add-btn" onclick="addFromIngredientSheet()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Add to Cart</span>
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">add_shopping_cart</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Cart Preview Backdrop -->
+    <div id="cart-backdrop" hidden aria-hidden="true" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-inverse/40 z-30"></div>
+
+    <!-- Rising-from-Bottom Cart Preview Drawer -->
+    <section id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="Cart preview" aria-hidden="true" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 rounded-t-xl bg-surface border-t border-line shadow-lg">
+      <div class="px-page-margin pt-2.5 pb-4 flex flex-col gap-3">
+        <!-- Drag Handle -->
+        <div class="w-10 h-1 rounded-full bg-line mx-auto" aria-hidden="true"></div>
+
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-line">
+          <div class="flex items-center gap-2">
+            <h2 class="font-title text-title-lg text-ink" data-design-text-token="title-lg">Your Cart</h2>
+            <span id="drawer-count-badge" class="rounded-full bg-primary-soft px-2 py-0.5 font-label text-label-sm text-on-primary-soft tabular-nums" data-design-text-token="label-sm">1 item</span>
+          </div>
+          <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close cart preview" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-ink hover:bg-surface-2">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        <!-- Live Cart Items -->
+        <ul id="cart-items-list" class="flex flex-col divide-y divide-line"></ul>
+
+        <!-- Drawer Footer CTA -->
+        <div class="pt-2 border-t border-line flex items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Subtotal</span>
+            <span id="drawer-subtotal" class="font-title text-title-lg text-ink tabular-nums" data-design-text-token="title-lg">₹199</span>
+          </div>
+          <a href="../checkout-screen/CheckoutScreen.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg shrink-0 hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Proceed to Checkout</span>
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Bottom Cart Bar -->
+    <footer class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface border-t border-line px-page-margin py-3 flex items-center justify-between gap-3 z-20">
+      <button type="button" id="cart-bar-toggle" aria-expanded="false" onclick="toggleCartDrawer()" class="flex items-center gap-2 min-w-0 text-left group">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1">
+            <span id="cart-summary" class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">1 item · ₹199</span>
+            <span id="cart-bar-chevron" class="material-symbols-outlined text-xl text-ink transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_less</span>
+          </div>
+          <span class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Tap to preview or adjust items</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="toggleCartDrawer(true)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg shrink-0 hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">View Cart</span>
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">shopping_bag</span>
+      </button>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="f50bcdd7d0c9bf94===../../images/item_chicken_wrap.jpg|||bd83ef1ee97c23f7===../../images/item_falafel_roll.jpg|||e3260cea535385be===../../images/item_paneer_roll.jpg|||de281a781886fc53===../../images/item_shawarma.jpg|||8b1c88827b3248c5===../../images/cat_rolls.jpg">
+    const dishIngredients = {
+      'chicken-tikka': {
+        name: 'Classic Chicken Tikka Wrap',
+        price: 199,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJKMUPM7u4ydwmBiuf7jqgcnd1eNF7B0l7UhJ_Tpst2brJA2uQSUtTUQAQixkKCxf4GdwBS2ZxxxNiz4VJz9XvFUHoJGVcWpf8d2EAJ4bKnq7tASN1FKkFPe0CNvvUCv5zKzd-SvgsA-fkIoKVvdaAbICAEPWmIjnrsU2UD8_LqOYhQTP7Lq8aZRdz8lob_IGpUUzIar92H9eXIoDBPWwxYk1ulKzBuvbXSNd1YHjXqNt4cuKYx48ZfxHz',
+        desc: 'Char-grilled chicken tikka, mint chutney, pickled onions, flaky paratha.',
+        ingredients: ['Chicken Tikka', 'Flaky Paratha', 'Mint Coriander Chutney', 'Pickled Red Onions', 'Hung Curd', 'Garam Masala', 'Lemon Juice'],
+        allergen: 'Contains wheat gluten and dairy. High protein · 460 kcal.'
+      },
+      'falafel-roll': {
+        name: 'Double Cheese Falafel Roll',
+        price: 169,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDL0Fc88Q9EblpAkjIvv_P3zCJGFHBEOf82bx9GEoyZZD_0C_KtkVG-83wWPL1mbSiaLWkXuUFhMsJiyS0QiVQ-01Khgmkz7RhEZHoJdP__fBYdq981oiWbNe0oHWHevA5bPD4NvpQRoxVAWoQfcB5yQi-sHVo9e0AS1hU8ZnwAYJfD85vtBqVMO1u3kqRquSOfNJK2Vn4dPQx6xu-n-BxyYuCAKwpE90xWwT4eOfhN3i_Hl-bK0vBE5a7U',
+        desc: 'Crispy herb falafel, melted cheddar, red cabbage slaw, garlic tahini.',
+        ingredients: ['Chickpea Herb Falafel', 'Melted Cheddar', 'Mozzarella', 'Red Cabbage Slaw', 'Garlic Tahini', 'Whole Wheat Tortilla'],
+        allergen: 'Contains wheat gluten, dairy, and sesame. Vegetarian · 490 kcal.'
+      },
+      'paneer-roll': {
+        name: 'Paneer Bhuna Kathi Roll',
+        price: 179,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhgr1gAsJOCxu1tJxnh7bZ1Jwtv7D43LPQEG9xQHQhfE2f9zJIwA_LoasRSx5WkpJEZvT79kGcOFBM2qccOUxLfxAhw12sMDkzhVa6yAVvnrEXP6BhGauy1B29F3FIb1rTdZpRxy-Trk9_cOculnNODg-a__zWPBNG0mco4k8N48OJDXjh-mrMFk5MMPozk3yctrDBhj9EV6gEk9NONUlsallAMrCGAUuaRWRVCVqTOPDukGOLYIgnHE4',
+        desc: 'Smoked cottage cheese cubes, roasted bell peppers, tangy bhuna masala.',
+        ingredients: ['Malai Paneer', 'Roasted Bell Peppers', 'Bhuna Onion-Tomato Masala', 'Flaky Paratha', 'Kasuri Methi', 'Chaat Masala'],
+        allergen: 'Contains wheat gluten and dairy. Vegetarian · 475 kcal.'
+      },
+      'peri-peri-shawarma': {
+        name: 'Smoked Peri-Peri Shawarma',
+        price: 219,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeDbhELNfxqfZuetzsP5S8sk9cOFMaDgf2wWjzg2oI2Ogg70WrKtVX0Py5ubyD7wx3LmLYdx4knGB6bJI9SSBDaCql65gqRGh0TQ5FKQU1PN0p7_Pj8-iYpke4XZT9BnG6OricmXTtizCV7VgoKOApmCWjYQjNOVx-gNWiuwsRlK3qwxpZdzwjtoLF-WaSoMe-l5uXV-V1brRygoLvcFH00e9d7z6CQeWzd_8_QTyNAI9CGYIz',
+        desc: 'Spiced rotisserie chicken, peri-peri glaze, garlic toum, crisp fries.',
+        ingredients: ['Rotisserie Chicken', 'Peri-Peri Glaze', 'Lebanese Garlic Toum', 'Crispy Fries', 'Pickled Gherkins', 'Pita Flatbread'],
+        allergen: 'Contains wheat gluten and egg. Spicy · 520 kcal.'
+      },
+      'veg-masala-wrap': {
+        name: 'Crispy Veg Masala Wrap',
+        price: 149,
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDo7cy3-eUY5LSkyaNr7rrbGnjQFnNp4nPfTB2KpbX-4HkieEwggn4jhuytS4UQS0y-av4uknm9dFZgwaJe_DGHoPPwLHkQrP0O6UjXXbh4Ov2lJEQl8ZVY0ExNXrYA-Ji0-DxPab42nwzQdqD6CZ3K2_XxLutUziDe3uuGH7EmMqYTF23g5R1ZUw01AweirpARig5KTCg1P8ZX9aJ4p948tFiCADmkbmZgnO8PTFfqZR45',
+        desc: 'Spiced potato patty, shredded lettuce, chipotle mayo, toasted tortilla.',
+        ingredients: ['Spiced Potato Patty', 'Iceberg Lettuce', 'Chipotle Mayo', 'Toasted Tortilla', 'Sweet Corn', 'Cumin & Coriander'],
+        allergen: 'Contains wheat gluten and soy. Vegetarian · 410 kcal.'
+      }
+    };
+
+    let activeIngredientItem = null;
+
+    function openIngredientSheet(id) {
+      const item = dishIngredients[id];
+      if (!item) return;
+      activeIngredientItem = item;
+
+      document.getElementById('ing-img').src = item.img;
+      document.getElementById('ing-img').alt = item.name;
+      document.getElementById('ing-name').textContent = item.name;
+      document.getElementById('ing-price').textContent = '₹' + item.price;
+      document.getElementById('ing-desc').textContent = item.desc;
+      document.getElementById('ing-allergen').textContent = item.allergen;
+
+      const listEl = document.getElementById('ing-list');
+      listEl.innerHTML = '';
+      item.ingredients.forEach((ing) => {
+        const li = document.createElement('li');
+        li.className = 'rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm';
+        li.textContent = ing;
+        listEl.appendChild(li);
+      });
+
+      const drawer = document.getElementById('ingredient-drawer');
+      const backdrop = document.getElementById('ingredient-backdrop');
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      drawer.classList.add('cart-rise-enter');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeIngredientSheet() {
+      const drawer = document.getElementById('ingredient-drawer');
+      const backdrop = document.getElementById('ingredient-backdrop');
+      drawer.hidden = true;
+      backdrop.hidden = true;
+      drawer.classList.remove('cart-rise-enter');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function addFromIngredientSheet() {
+      if (!activeIngredientItem) return;
+      const existing = cart.find((i) => i.name === activeIngredientItem.name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: activeIngredientItem.name, price: activeIngredientItem.price, qty: 1 });
+      }
+      renderCart();
+      closeIngredientSheet();
+    }
+
+    function toggleFav(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (!icon) return;
+      icon.textContent = icon.textContent === 'favorite_border' ? 'favorite' : 'favorite_border';
+    }
+
+    const cart = [
+      { name: 'Classic Chicken Tikka Wrap', price: 199, qty: 1 }
+    ];
+    let drawerOpen = false;
+
+    function toggleCartDrawer(forceState) {
+      drawerOpen = typeof forceState === 'boolean' ? forceState : !drawerOpen;
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const toggleBtn = document.getElementById('cart-bar-toggle');
+      const chevron = document.getElementById('cart-bar-chevron');
+
+      drawer.hidden = !drawerOpen;
+      backdrop.hidden = !drawerOpen;
+      drawer.classList.toggle('cart-rise-enter', drawerOpen);
+      drawer.setAttribute('aria-hidden', String(!drawerOpen));
+
+      toggleBtn.setAttribute('aria-expanded', String(drawerOpen));
+      chevron.textContent = drawerOpen ? 'expand_more' : 'expand_less';
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemLabel = totalItems === 1 ? '1 item' : totalItems + ' items';
+
+      document.getElementById('cart-summary').textContent = itemLabel + ' · ₹' + totalAmount;
+      document.getElementById('drawer-count-badge').textContent = itemLabel;
+      document.getElementById('drawer-subtotal').textContent = '₹' + totalAmount;
+
+      const list = document.getElementById('cart-items-list');
+      list.innerHTML = '';
+      if (cart.length === 0) {
+        const emptyLi = document.createElement('li');
+        emptyLi.className = 'py-4 text-center font-body text-body-sm text-ink-2';
+        emptyLi.textContent = 'Your cart is empty. Add items from the menu.';
+        list.appendChild(emptyLi);
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'py-3 flex items-center justify-between gap-3';
+        li.innerHTML =
+          '<div class="flex flex-col min-w-0">' +
+            '<span class="font-title text-title-md text-ink truncate">' + item.name + '</span>' +
+            '<span class="font-body text-body-sm text-ink-2 tabular-nums">₹' + (item.price * item.qty) + '</span>' +
+          '</div>' +
+          '<div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-2 py-1 shrink-0">' +
+            '<button type="button" onclick="updateCartQty(' + index + ', -1)" aria-label="Decrease quantity" class="w-6 h-6 rounded-full bg-surface text-ink font-label text-label-md flex items-center justify-center hover:bg-line">−</button>' +
+            '<span class="font-label text-label-md text-ink tabular-nums w-4 text-center">' + item.qty + '</span>' +
+            '<button type="button" onclick="updateCartQty(' + index + ', 1)" aria-label="Increase quantity" class="w-6 h-6 rounded-full bg-surface text-ink font-label text-label-md flex items-center justify-center hover:bg-line">+</button>' +
+          '</div>';
+        list.appendChild(li);
+      });
+    }
+
+    function updateCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function addItem(price, btn) {
+      const card = btn.closest('li');
+      const nameEl = card ? card.querySelector('h3') : null;
+      const itemName = nameEl ? nameEl.textContent.trim() : 'Menu Item';
+      const existing = cart.find((i) => i.name === itemName);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: itemName, price: price, qty: 1 });
+      }
+      renderCart();
+
+      const label = btn.querySelector('span');
+      if (label) label.textContent = 'Added';
+      btn.classList.add('bg-primary-soft', 'text-on-primary-soft');
+    }
+
+    renderCart();
+  </script>
+
+
+</body></html>

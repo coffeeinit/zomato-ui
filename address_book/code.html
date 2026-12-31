@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Address Book — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-2.5 flex items-center justify-between">
+      <a href="../profile/Profile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-ink hover:bg-surface-2">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-ink" data-design-text-token="title-md">Address Book</h1>
+      <div class="w-9 h-9" aria-hidden="true"></div>
+    </header>
+
+    <main class="px-page-margin py-4 flex-1 flex flex-col gap-4">
+      <!-- Add New Address Button -->
+      <button id="add-address-btn" type="button" class="w-full rounded-lg bg-surface border border-line p-3.5 flex items-center justify-between gap-3 hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary-soft flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl text-on-primary-soft" aria-hidden="true">add_location_alt</span>
+          </div>
+          <span class="font-title text-title-md text-on-primary-soft" data-design-text-token="title-md">Add New Address</span>
+        </div>
+        <span class="material-symbols-outlined text-xl text-ink-2">chevron_right</span>
+      </button>
+
+      <!-- Saved Addresses -->
+      <section aria-label="Saved addresses" class="flex flex-col gap-2">
+        <h2 class="font-label text-label-sm text-ink-2 uppercase tracking-wider px-1" data-design-text-token="label-sm">Saved Addresses</h2>
+
+        <div id="address-list" class="flex flex-col gap-3">
+          <article class="address-card rounded-lg bg-surface border border-primary p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">home</span>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Home</h3>
+                    <span class="default-pill rounded-full bg-primary-soft px-2 py-0.5 font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">Default</span>
+                  </div>
+                  <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Ambika Nagar, Kalol, Gujarat, India (238)</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Edit Home address" class="w-8 h-8 rounded-full flex items-center justify-center text-ink-2 hover:bg-surface-2 hover:text-ink shrink-0">
+                <span class="material-symbols-outlined text-xl">edit</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="address-card rounded-lg bg-surface border border-line p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">work</span>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-title text-title-md text-ink" data-design-text-token="title-md">Work</h3>
+                    <span class="default-pill rounded-full bg-primary-soft px-2 py-0.5 font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm" hidden>Default</span>
+                  </div>
+                  <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">Block B, Commerce House, SG Highway, Ahmedabad</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Edit Work address" class="w-8 h-8 rounded-full flex items-center justify-center text-ink-2 hover:bg-surface-2 hover:text-ink shrink-0">
+                <span class="material-symbols-outlined text-xl">edit</span>
+              </button>
+            </div>
+            <div class="border-t border-line pt-2.5 flex items-center justify-between">
+              <button type="button" class="set-default-btn font-label text-label-md text-on-primary-soft underline">
+                <span data-design-text-token="label-md">Set as Default</span>
+              </button>
+              <button type="button" class="delete-addr-btn font-label text-label-md text-danger">
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Address Modal -->
+  <div id="addr-modal" hidden class="fixed inset-0 z-30 flex items-center justify-center p-page-margin bg-inverse/40">
+    <div role="dialog" aria-modal="true" aria-labelledby="addr-modal-title" class="w-full max-w-sm rounded-xl bg-surface border border-line p-5 flex flex-col gap-4 shadow-lg">
+      <div class="flex items-center justify-between">
+        <h2 id="addr-modal-title" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">New Address</h2>
+        <button id="close-addr-modal" type="button" aria-label="Close" class="w-8 h-8 rounded-full flex items-center justify-center text-ink-2 hover:bg-surface-2">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <form id="addr-form" class="flex flex-col gap-3" onsubmit="return false;">
+        <input id="addr-label" type="text" placeholder="Label (e.g. Home, Gym)" required class="h-11 rounded-md border border-line bg-surface-2 px-3.5 font-body text-body-md text-ink placeholder:text-ink-2 focus:bg-surface focus:border-primary focus:ring-primary">
+        <textarea id="addr-full" rows="2" placeholder="House no, Street, Landmark, City" required class="rounded-md border border-line bg-surface-2 p-3.5 font-body text-body-md text-ink placeholder:text-ink-2 focus:bg-surface focus:border-primary focus:ring-primary"></textarea>
+        <button type="submit" class="w-full rounded-full bg-primary text-on-primary py-3 px-6 font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Save Address</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('addr-modal');
+      const openBtn = document.getElementById('add-address-btn');
+      const closeBtn = document.getElementById('close-addr-modal');
+      const form = document.getElementById('addr-form');
+
+      openBtn.addEventListener('click', () => { modal.hidden = false; });
+      closeBtn.addEventListener('click', () => { modal.hidden = true; });
+
+      document.querySelectorAll('.set-default-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.address-card').forEach((c) => {
+            c.classList.remove('border-primary');
+            c.classList.add('border-line');
+            const pill = c.querySelector('.default-pill');
+            if (pill) pill.hidden = true;
+          });
+          const card = btn.closest('.address-card');
+          card.classList.remove('border-line');
+          card.classList.add('border-primary');
+          const pill = card.querySelector('.default-pill');
+          if (pill) pill.hidden = false;
+        });
+      });
+
+      document.querySelectorAll('.delete-addr-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.closest('.address-card').remove();
+        });
+      });
+
+      form.addEventListener('submit', () => {
+        modal.hidden = true;
+        form.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>

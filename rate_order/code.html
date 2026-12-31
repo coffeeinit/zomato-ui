@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate Order — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- App Bar -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-3 flex items-center justify-between">
+        <a href="../your-orders/YourOrders.html" aria-label="Close" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-ink hover:bg-surface-2 shrink-0">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </a>
+        <h1 class="font-title text-title-md text-ink" data-design-text-token="title-md">Rate Order</h1>
+        <div class="w-9 h-9" aria-hidden="true"></div>
+      </header>
+
+      <main class="px-page-margin py-5 flex flex-col gap-4">
+        <!-- Rate Food -->
+        <section class="rounded-xl bg-surface border border-line p-4 flex flex-col gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgAAqATi9h2qr5m4SeZCCmUOwvJo2J7yXLoJEhQ4POI243tBlXyXfyVg3oH-RUNekCblba9hmOsTdPv3xgne8Dy_xeTwNMcJWk7OSwQhLMESmHIHoRNLlpwzlgt_lKeEJ9EKeTUtVsyrqcyosT0ZFDjVq8aEHkdNAUN8jQQpKpZwTWIe18VTdXp6v4dAPmeM4MFE5Fw_P8y4on3uL5XpIiws5inppwhRLTpCMvjWj8Oe78dTI" alt="Faasos" class="w-12 h-12 rounded-md object-cover border border-line shrink-0">
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Faasos - Wraps, Rolls &amp; Shawarma</h2>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Order #84920 · 2 items</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-line flex items-center justify-between">
+            <span class="font-label text-label-md text-ink" data-design-text-token="label-md">How was the food?</span>
+            <div class="star-group flex items-center gap-1" data-rating="5">
+              <button type="button" data-val="1" aria-label="1 star" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="2" aria-label="2 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="3" aria-label="3 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="4" aria-label="4 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="5" aria-label="5 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="tag-chip rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm">Fresh &amp; hot</button>
+            <button type="button" class="tag-chip rounded-full bg-surface-2 border border-line text-ink px-3 py-1 font-label text-label-sm">Great packaging</button>
+            <button type="button" class="tag-chip rounded-full bg-surface-2 border border-line text-ink px-3 py-1 font-label text-label-sm">Tasty</button>
+          </div>
+        </section>
+
+        <!-- Rate Delivery Partner -->
+        <section class="rounded-xl bg-surface border border-line p-4 flex flex-col gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">two_wheeler</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Rahul Kumar</h2>
+              <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Delivery Partner</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-line flex items-center justify-between">
+            <span class="font-label text-label-md text-ink" data-design-text-token="label-md">Delivery experience</span>
+            <div class="star-group flex items-center gap-1" data-rating="5">
+              <button type="button" data-val="1" aria-label="1 star" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="2" aria-label="2 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="3" aria-label="3 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="4" aria-label="4 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+              <button type="button" data-val="5" aria-label="5 stars" class="star-btn text-primary"><span class="material-symbols-outlined text-2xl">star</span></button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="tag-chip rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm">On time</button>
+            <button type="button" class="tag-chip rounded-full bg-surface-2 border border-line text-ink px-3 py-1 font-label text-label-sm">Polite</button>
+          </div>
+        </section>
+
+        <!-- Optional Note -->
+        <section class="rounded-xl bg-surface border border-line p-4 flex flex-col gap-2 shadow-sm">
+          <label for="feedback-note" class="font-label text-label-md text-ink" data-design-text-token="label-md">Add a note (optional)</label>
+          <textarea id="feedback-note" rows="2" placeholder="Share what you loved..." class="w-full rounded-md bg-surface-2 border border-line p-3 font-body text-body-md text-ink placeholder:text-ink-2 focus:border-primary focus:ring-0"></textarea>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Submit -->
+    <footer class="px-page-margin py-4 bg-surface border-t border-line">
+      <a id="submit-rating" href="../your-orders/YourOrders.html" class="block w-full text-center rounded-full bg-primary text-on-primary py-3.5 px-6 font-label text-label-lg hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+        Submit Feedback
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.star-group').forEach((group) => {
+        const btns = group.querySelectorAll('.star-btn');
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.val);
+            btns.forEach((b) => {
+              const active = Number(b.dataset.val) <= val;
+              b.classList.toggle('text-primary', active);
+              b.classList.toggle('text-line', !active);
+            });
+          });
+        });
+      });
+      document.querySelectorAll('.tag-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const isSelected = chip.classList.contains('bg-primary-soft');
+          chip.classList.toggle('bg-primary-soft', !isSelected);
+          chip.classList.toggle('text-on-primary-soft', !isSelected);
+          chip.classList.toggle('bg-surface-2', isSelected);
+          chip.classList.toggle('border', isSelected);
+          chip.classList.toggle('border-line', isSelected);
+          chip.classList.toggle('text-ink', isSelected);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

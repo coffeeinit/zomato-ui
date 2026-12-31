@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Screen — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Clean App Bar (Restaurant Name Only) -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-3 flex items-center justify-between gap-2">
+        <a href="../restaurant-view/RestaurantView.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2 shrink-0">
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+        </a>
+
+        <h1 class="flex-1 min-w-0 text-center font-title text-title-md text-ink truncate" data-design-text-token="title-md">
+          Faasos - Wraps, Rolls &amp; Shawarma
+        </h1>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More options" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2 shrink-0">
+          <span class="material-symbols-outlined text-xl">more_vert</span>
+        </button>
+      </header>
+
+      <!-- Non-dismissible Savings Banner -->
+      <div class="px-page-margin pt-3">
+        <div role="region" aria-label="Savings confirmation" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="rounded-md bg-primary-soft px-3 py-2.5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-xl text-on-primary-soft shrink-0" aria-hidden="true">auto_awesome</span>
+          <p id="savings-banner-text" class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">₹20 saved! On this order</p>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <main class="px-page-margin pt-4 flex flex-col gap-4">
+        <!-- Your Order Items Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">Your Order</h2>
+            <a href="../restaurant-view/RestaurantView.html" class="font-label text-label-md text-on-primary-soft hover:underline" data-design-text-token="label-md">+ Add items</a>
+          </header>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Classic Chicken Tikka Wrap</span>
+              <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">₹199 · Flaky paratha</span>
+            </div>
+            <div class="inline-flex items-center rounded-full border border-line bg-surface-2 px-1.5 py-1 gap-2 shrink-0">
+              <button type="button" onclick="updateQty(-1)" aria-label="Decrease quantity" class="w-6 h-6 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-line">
+                <span class="material-symbols-outlined text-base">remove</span>
+              </button>
+              <span id="item-qty" class="font-label text-label-md text-ink tabular-nums min-w-4 text-center" data-design-text-token="label-md">1</span>
+              <button type="button" onclick="updateQty(1)" aria-label="Increase quantity" class="w-6 h-6 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-line">
+                <span class="material-symbols-outlined text-base">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-line">
+            <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Peri-Peri Fries (Regular)</span>
+            <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">₹66</span>
+          </div>
+        </article>
+
+        <!-- Quick Add-ons Carousel -->
+        <section aria-label="Quick add items" class="flex flex-col gap-2">
+          <h2 class="font-label text-label-md text-ink-2 tracking-wide" data-design-text-token="label-md">COMPLETE YOUR MEAL</h2>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="addAddon(99, this)" class="rounded-md bg-surface p-2.5 border border-line flex flex-col items-center justify-center gap-1 hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹99</span>
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">+ Wrap</span>
+            </button>
+            <button type="button" onclick="addAddon(67, this)" class="rounded-md bg-surface p-2.5 border border-line flex flex-col items-center justify-center gap-1 hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹67</span>
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">+ Fries</span>
+            </button>
+            <button type="button" onclick="addAddon(69, this)" class="rounded-md bg-surface p-2.5 border border-line flex flex-col items-center justify-center gap-1 hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹69</span>
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">+ Drink</span>
+            </button>
+            <button type="button" onclick="addAddon(49, this)" class="rounded-md bg-surface p-2.5 border border-line flex flex-col items-center justify-center gap-1 hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹49</span>
+              <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">+ Dip</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Savings Corner Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface p-4 border border-line flex flex-col gap-4 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-label text-label-md text-ink-2 tracking-wide" data-design-text-token="label-md">SAVINGS CORNER</h2>
+            <a href="#coupons" class="font-label text-label-md text-on-primary-soft hover:underline" data-design-text-token="label-md">View all coupons &gt;</a>
+          </header>
+
+          <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="flex flex-col gap-4">
+            <li class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-md bg-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-on-primary-soft" aria-hidden="true">sell</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">Save ₹99 on this order</span>
+                  <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Code: BREEZE99</span>
+                </div>
+              </div>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleCoupon(this)" class="rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 shrink-0">
+                <span data-design-text-token="label-md">Apply</span>
+              </button>
+            </li>
+
+            <li class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-md bg-surface-2 border border-line flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">loyalty</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Don&#39;t miss out on savings</span>
+                  <a href="#one" class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Get One at ₹1 for 1 month &gt;</a>
+                </div>
+              </div>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="rounded-full border border-line bg-surface px-4 py-1.5 font-label text-label-md text-ink hover:bg-surface-2 shrink-0">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Delivery Type Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface p-4 border border-line flex flex-col gap-4 shadow-sm">
+          <header class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">Delivery Type</h2>
+          </header>
+
+          <!-- Segmented Control Pill Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Delivery options" class="grid grid-cols-3 rounded-full bg-surface-2 p-1 gap-1">
+              <button role="tab" id="tab-delivery" aria-selected="true" aria-controls="panel-delivery" tabindex="0" onclick="switchDeliveryTab(&#39;delivery&#39;)" class="rounded-full bg-inverse text-on-inverse py-2 px-2 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Delivery Type</span>
+              </button>
+              <button role="tab" id="tab-tip" aria-selected="false" aria-controls="panel-tip" tabindex="-1" onclick="switchDeliveryTab(&#39;tip&#39;)" class="rounded-full text-ink-2 py-2 px-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-ink">
+                <span data-design-text-token="label-md">Tip</span>
+              </button>
+              <button role="tab" id="tab-instructions" aria-selected="false" aria-controls="panel-instructions" tabindex="-1" onclick="switchDeliveryTab(&#39;instructions&#39;)" class="rounded-full text-ink-2 py-2 px-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-ink">
+                <span data-design-text-token="label-md">Instructions</span>
+              </button>
+            </div>
+
+            <!-- Panel: Delivery Type -->
+            <div role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery" tabindex="0" class="pt-4">
+              <ul class="flex flex-col gap-4">
+                <li class="flex items-center justify-between gap-3">
+                  <label class="flex items-center gap-3 cursor-pointer flex-1">
+                    <input type="radio" name="delivery_type" checked class="text-primary focus:ring-primary border-line">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Standard</span>
+                      <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Minimal order grouping</span>
+                    </div>
+                  </label>
+                  <span class="font-label text-label-md text-on-primary-soft bg-primary-soft px-2.5 py-1 rounded-full tabular-nums shrink-0" data-design-text-token="label-md">30-35 mins</span>
+                </li>
+
+                <li class="flex items-center gap-3">
+                  <input type="radio" name="delivery_type" disabled class="text-ink-2 border-line cursor-not-allowed">
+                  <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Other delivery types are currently unavailable</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Panel: Tip -->
+            <div role="tabpanel" id="panel-tip" aria-labelledby="tab-tip" tabindex="0" hidden class="pt-4 flex flex-col gap-3">
+              <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">100% of your tip goes to your delivery partner.</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="selectTip(20, this)" class="rounded-full border border-line bg-surface py-1.5 font-label text-label-md text-ink tabular-nums hover:bg-surface-2">₹20</button>
+                <button type="button" onclick="selectTip(30, this)" class="rounded-full border border-line bg-surface py-1.5 font-label text-label-md text-ink tabular-nums hover:bg-surface-2">₹30</button>
+                <button type="button" onclick="selectTip(50, this)" class="rounded-full border border-line bg-surface py-1.5 font-label text-label-md text-ink tabular-nums hover:bg-surface-2">₹50</button>
+              </div>
+            </div>
+
+            <!-- Panel: Instructions -->
+            <div role="tabpanel" id="panel-instructions" aria-labelledby="tab-instructions" tabindex="0" hidden class="pt-4 flex flex-wrap gap-2">
+              <button type="button" class="rounded-full border border-line bg-surface px-3 py-1.5 font-label text-label-md text-ink hover:bg-surface-2">Leave at door</button>
+              <button type="button" class="rounded-full border border-line bg-surface px-3 py-1.5 font-label text-label-md text-ink hover:bg-surface-2">Don&#39;t ring bell</button>
+              <button type="button" class="rounded-full border border-line bg-surface px-3 py-1.5 font-label text-label-md text-ink hover:bg-surface-2">Call on arrival</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bill Summary Card (Expandable) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface p-4 border border-line flex flex-col gap-3 shadow-sm">
+          <button type="button" onclick="toggleBillDetails()" class="w-full flex items-center justify-between gap-3 text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md bg-primary-soft flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-on-primary-soft" aria-hidden="true">receipt_long</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="font-title text-title-md text-ink" data-design-text-token="title-md">To Pay</span>
+                  <span id="bill-strike" class="font-body text-body-md text-ink-2 line-through tabular-nums" data-design-text-token="body-md">₹285</span>
+                  <span id="bill-total" class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">₹265</span>
+                </div>
+                <span id="bill-saved" class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">₹20 saved on the total!</span>
+              </div>
+            </div>
+            <span id="bill-chevron" class="material-symbols-outlined text-xl text-ink-2">keyboard_arrow_down</span>
+          </button>
+
+          <dl id="bill-breakdown" hidden class="pt-2 border-t border-line flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Item Total</dt>
+              <dd id="breakdown-items" class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">₹265</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Delivery Partner Fee</dt>
+              <dd class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">FREE</dd>
+            </div>
+          </dl>
+
+          <div class="rounded-md bg-surface-2 px-3 py-2.5 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-xl text-ink-2 shrink-0" aria-hidden="true">verified</span>
+            <p class="font-body text-body-sm text-ink-2 text-balance tabular-nums" data-design-text-token="body-sm">Save ₹40 with free delivery, Get Swiggy One for ₹1</p>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <!-- Sticky Bottom Pay Bar -->
+    <footer class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface border-t border-line px-page-margin py-3 flex items-center justify-between gap-3 z-20">
+      <a href="../payment-options/PaymentOptions.html" class="flex flex-col min-w-0">
+        <div class="flex items-center gap-1 text-ink-2">
+          <span class="font-label text-label-sm tracking-wide" data-design-text-token="label-sm">PAY USING</span>
+          <span class="material-symbols-outlined text-xl">expand_less</span>
+        </div>
+        <span class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Pay on Delivery (Cash/UPI)</span>
+        <span class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Pay cash or ask for QR code</span>
+      </a>
+
+      <a href="../payment-options/PaymentOptions.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg tabular-nums shrink-0 hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+        <span id="pay-cta-label" data-design-text-token="label-lg">Pay ₹265</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    let qty = 1;
+    let addonTotal = 0;
+    let couponApplied = false;
+    let tipAmount = 0;
+
+    function recalc() {
+      const itemsSubtotal = qty * 199 + 66 + addonTotal;
+      const discount = couponApplied ? 99 : 0;
+      const totalSaved = 20 + discount;
+      const finalTotal = Math.max(0, itemsSubtotal - discount + tipAmount);
+      document.getElementById('item-qty').textContent = String(qty);
+      document.getElementById('bill-strike').textContent = '₹' + (itemsSubtotal + 20 + tipAmount);
+      document.getElementById('bill-total').textContent = '₹' + finalTotal;
+      document.getElementById('breakdown-items').textContent = '₹' + itemsSubtotal;
+      document.getElementById('bill-saved').textContent = '₹' + totalSaved + ' saved on the total!';
+      document.getElementById('savings-banner-text').textContent = '₹' + totalSaved + ' saved! On this order';
+      document.getElementById('pay-cta-label').textContent = 'Pay ₹' + finalTotal;
+    }
+
+    function updateQty(delta) {
+      qty = Math.max(1, qty + delta);
+      recalc();
+    }
+
+    function addAddon(price, btn) {
+      addonTotal += price;
+      btn.classList.add('bg-primary-soft', 'border-primary');
+      recalc();
+    }
+
+    function toggleCoupon(btn) {
+      couponApplied = !couponApplied;
+      const span = btn.querySelector('span');
+      if (couponApplied) {
+        span.textContent = 'Applied';
+        btn.classList.add('bg-primary-soft', 'text-on-primary-soft');
+      } else {
+        span.textContent = 'Apply';
+        btn.classList.remove('bg-primary-soft', 'text-on-primary-soft');
+      }
+      recalc();
+    }
+
+    function selectTip(amount, btn) {
+      tipAmount = tipAmount === amount ? 0 : amount;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('bg-primary-soft', 'text-on-primary-soft'));
+      if (tipAmount > 0) btn.classList.add('bg-primary-soft', 'text-on-primary-soft');
+      recalc();
+    }
+
+    function toggleBillDetails() {
+      const dl = document.getElementById('bill-breakdown');
+      const chev = document.getElementById('bill-chevron');
+      if (dl.hasAttribute('hidden')) {
+        dl.removeAttribute('hidden');
+        chev.textContent = 'keyboard_arrow_up';
+      } else {
+        dl.setAttribute('hidden', '');
+        chev.textContent = 'keyboard_arrow_down';
+      }
+    }
+
+    function switchDeliveryTab(active) {
+      const tabs = ['delivery', 'tip', 'instructions'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const isSelected = t === active;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          btn.classList.add('bg-inverse', 'text-on-inverse');
+          btn.classList.remove('text-ink-2');
+          panel.removeAttribute('hidden');
+        } else {
+          btn.classList.remove('bg-inverse', 'text-on-inverse');
+          btn.classList.add('text-ink-2');
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

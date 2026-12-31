@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zomato Splash Screen — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes splashFadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashScaleIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes globeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.15; }
+    }
+    @keyframes progressSweep {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(120%); }
+    }
+    .anim-badge { animation: splashFadeUp 500ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-brand { animation: splashFadeUp 550ms cubic-bezier(0.2, 0, 0, 1) 120ms both; }
+    .anim-medallion { animation: splashScaleIn 650ms cubic-bezier(0.2, 0, 0, 1) 200ms both, globeFloat 4s ease-in-out 900ms infinite; }
+    .anim-halo { animation: haloPulse 3s ease-in-out infinite; }
+    .anim-progress { animation: progressSweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-badge, .anim-brand, .anim-medallion, .anim-halo, .anim-progress { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-primary-soft text-on-primary-soft font-body antialiased">
+  <main class="relative min-h-[884px] max-w-md mx-auto bg-primary-soft px-page-margin pt-20 pb-12 flex flex-col items-center justify-between gap-6 text-center overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand & Sustainability Message -->
+    <header class="relative z-10 flex flex-col items-center gap-3">
+      <div class="anim-badge inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 border border-line shadow-sm">
+        <span class="material-symbols-outlined text-xl text-on-primary-soft" aria-hidden="true">eco</span>
+        <span class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Net Zero Delivery</span>
+      </div>
+      <div class="anim-brand flex flex-col items-center gap-2">
+        <h1 class="font-display text-display-lg-mobile text-on-primary-soft tracking-tight lowercase italic" data-design-text-token="display-lg-mobile">
+          zomato
+        </h1>
+        <p class="font-title text-title-md text-on-primary-soft max-w-xs text-balance" data-design-text-token="title-md">
+          Carbon and Plastic Neutral Deliveries in India
+        </p>
+      </div>
+    </header>
+
+    <!-- Center Eco Globe Medallion -->
+    <section aria-label="Sustainability illustration" class="relative z-10 flex items-center justify-center">
+      <div class="anim-halo absolute w-72 h-72 rounded-full bg-primary/20 pointer-events-none" aria-hidden="true"></div>
+      <div class="anim-medallion relative w-64 h-64 rounded-full bg-surface p-3 border border-line shadow-sm flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-primary-soft overflow-hidden flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPgZqpaxxp76FcjHI770nBf0t9pVH24sxH3sMg13RH75ytJhPWfmcok2SvFJ9wnBjq81oUgSDDB57it-5PvaXdRNQfJRSRYo1luP3kSCmj3r-LD-gQBhgfz6XJGUW94VUJM9zqePMPpvmV5CegSK5K2FVxYbxePd861Q3w1cw1IIJAzziap_RllWveTT7d4xHsoPhypK5LdwddMGUKJtR0ibBi1bNEkXhzYy4GChVIzb4QWGGWU3uPv2s" alt="Eco-friendly earth globe with fresh green sprout" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Progress Indicator -->
+    <footer class="relative z-10 flex flex-col items-center gap-3">
+      <div class="w-28 h-1.5 rounded-full bg-surface overflow-hidden border border-line" role="progressbar" aria-label="Loading app" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+        <div class="anim-progress w-16 h-full rounded-full bg-primary"></div>
+      </div>
+    </footer>
+
+    <!-- Subtle Bottom Horizon Silhouette -->
+    <svg aria-hidden="true" viewBox="0 0 390 96" fill="none" class="pointer-events-none absolute bottom-0 inset-x-0 w-full h-24 text-primary/15" preserveAspectRatio="none">
+      <path d="M0 96V64C55 42 115 48 180 68C250 90 320 52 390 62V96H0Z" fill="currentColor"></path>
+      <circle cx="72" cy="48" r="18" fill="currentColor"></circle>
+      <rect x="69" y="60" width="6" height="24" fill="currentColor"></rect>
+      <circle cx="316" cy="44" r="22" fill="currentColor"></circle>
+      <rect x="313" y="58" width="6" height="28" fill="currentColor"></rect>
+      <circle cx="272" cy="58" r="14" fill="currentColor"></circle>
+      <rect x="270" y="68" width="4" height="20" fill="currentColor"></rect>
+    </svg>
+  </main>
+
+
+</body></html>

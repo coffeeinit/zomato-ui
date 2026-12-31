@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Offer — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes offerPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(880px) translateX(18px) rotate(180deg); opacity: 0; }
+    }
+    .offer-card-enter { animation: offerPopIn 220ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: #FFFFFF;
+      pointer-events: none;
+      animation: snowFall linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .offer-card-enter, .snowflake { animation: none; opacity: 0.6; }
+    }
+  </style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-background overflow-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Blurred Home Background Preview -->
+    <div aria-hidden="true" class="px-page-margin pt-4 flex flex-col gap-4 select-none pointer-events-none">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-xl text-on-primary-soft">location_on</span>
+          <span class="font-title text-title-md text-ink">25-B, Anonymous Nagar</span>
+        </div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI6FUzz75U5uc1ZvDVspcWUrsr9V-vwUFt3F7HdpilcXQIC6TZ_BNIaBKvfUcpAQm46JyzL_gFlU86EBEAqP2DouWEx2KMIssFntiSM2rPupFYLdVSIwpfbQ79Eb3jr0-PFkmxuElRob4rD5ZLbnzpfiMw1FcPnvEXTd4e0ogQUfTG8-TTb5qgj0p_jrkVaXeBK2UZXnjW3w5ClqH33j_-cb5TZ7-MiezMNZuNUMOoo2JhZw" alt class="w-9 h-9 rounded-full object-cover border border-line">
+      </div>
+      <div class="rounded-full bg-surface-2 border border-line px-3.5 py-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl text-ink-2">search</span>
+        <span class="font-body text-body-md text-ink-2">Search for restaurant or a dish...</span>
+      </div>
+      <div class="h-44 rounded-lg overflow-hidden bg-inverse">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7QOT5t6h7ZHYx90bWPTjhdvIKn-AEuupzAYsV3uZZNamIAf5edeJjACtKAuOBcyyBJNtGPJI_i2ka33M7CFYNOTo6p0g8Zi3M9cbVw0W_yUkW-sHBPmj_sa8Kgy3vo48R56I4YFMmm3kHEOzHCqmRmUP9aM22piam15Ho38FZ1u49XKn966qfogyHXfJC8jeUiAEVVOojjYDlcjzxqgPzUabQSWUtHChs4g9C--BOdbQaT7wZmQ" alt class="w-full h-full object-cover">
+      </div>
+      <div class="grid grid-cols-4 gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7SRNZuUzO2TRXz3biu8H-7xCG_STeJmJhwGsPlxi6yaiLG2udBFo-smvCh5pQocCT2sZ6ppiF3FjMvoVVymQkUp0gQIRQB1V5qfGrTDWHc6RMyS-9MxMEAsmT5JkBZj1i5mqB7ctrtUM-gawRp2yM4N58FiyBFrET_9OtwR5tz8GZtKyjJDTQFjKYBUNXogmRQ4jvjy4GIk908nbH9gkm3ChJXWaOTAj849SYQmMHnMw" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxH5SRm7aOhGvnybHlEyRtCniazebP2YAthQDK9Uau6hEQduMo7aKFn50Yi_kBhWY4zOmwPPiHhDwY3zaowBadm2vjEM4YzBXtF0b0AWTFVqRrRfN8b5Wv1GFn-Td8t3H3SPuQXb-wTx7i2GaTEllvGpHTpS4LOIamtzj7K3WhbJMpDUI09HpLyUcS2b_z3jf1JnfAqAvVuOH6A5BnoJEY5OY3zdt0HXNq1U96g32DoWuSJg" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAb37T1FlpKIg6Iyk0RLjtIfwWSIEldD1_dv6v1C9oEzGIchfBdxPJeCOq4UvB4qKUDnS9ImkaEY2UhPaUXxtKAUIc1l83CW6QoaCavQF9TGHtRdOZsGkWyr2XF5n5m_Y1rtzMXBq9Thf_eAJ1cRbdYuuGl6rFY9f9cXCA0vBJ5OC1pbtIbsyTT4bipeBJuvXv3LkzlkPXd0N6DQETRa0-Rqf5J-MaBdekBloYhn2zunG8" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6mL7AtBfLiuLPRPk54eNitljXkPc7XgLM7eL3iKNiGakJZ5uKiTZwo_dkRBYpool5g8WWOZ3x5k90g4BqP6c6kzcVFZws1OW5sjVCcT9cvm8uzxsJgPwiFSeIu6j41YmfCYqspDCOlww2oZrD3obLynji1fZHUg5tyczdY21RrOyGEn8VrYM_2WNOqNfZ4RhmrP4ALzKlTwD22ZqOj3fpsgsdwJxizkbtdWsvN3Fgs-8Wv4o" alt class="w-16 h-16 rounded-full object-cover mx-auto">
+      </div>
+      <div class="rounded-lg border border-line bg-surface p-3 flex flex-col gap-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgAAqATi9h2qr5m4SeZCCmUOwvJo2J7yXLoJEhQ4POI243tBlXyXfyVg3oH-RUNekCblba9hmOsTdPv3xgne8Dy_xeTwNMcJWk7OSwQhLMESmHIHoRNLlpwzlgt_lKeEJ9EKeTUtVsyrqcyosT0ZFDjVq8aEHkdNAUN8jQQpKpZwTWIe18VTdXp6v4dAPmeM4MFE5Fw_P8y4on3uL5XpIiws5inppwhRLTpCMvjWj8Oe78dTI" alt class="w-full h-36 rounded-md object-cover">
+        <span class="font-title text-title-md text-ink">Faasos - Wraps, Rolls &amp; Shawarma</span>
+      </div>
+    </div>
+
+    <!-- Full-Screen Blurred Backdrop + Falling Snow + Festive Offer Popup Card -->
+    <div class="fixed inset-0 z-30 max-w-md mx-auto bg-inverse/45 backdrop-blur-md flex flex-col items-center justify-center p-page-margin gap-4 overflow-hidden">
+      <!-- Falling Snow Layer -->
+      <div aria-hidden="true" class="pointer-events-none fixed inset-0 max-w-md mx-auto overflow-hidden">
+        <span class="snowflake material-symbols-outlined text-on-inverse/80 text-sm" style="left: 8%; animation-duration: 6.5s; animation-delay: 0s;">ac_unit</span>
+        <span class="snowflake material-symbols-outlined text-on-inverse/70 text-base" style="left: 22%; animation-duration: 8s; animation-delay: 1.2s;">ac_unit</span>
+        <span class="snowflake material-symbols-outlined text-on-inverse/80 text-xs" style="left: 38%; animation-duration: 5.8s; animation-delay: 2.4s;">ac_unit</span>
+        <span class="snowflake material-symbols-outlined text-on-inverse/75 text-base" style="left: 55%; animation-duration: 7.4s; animation-delay: 0.5s;">ac_unit</span>
+        <span class="snowflake material-symbols-outlined text-on-inverse/70 text-sm" style="left: 72%; animation-duration: 6.2s; animation-delay: 1.8s;">ac_unit</span>
+        <span class="snowflake material-symbols-outlined text-on-inverse/85 text-base" style="left: 88%; animation-duration: 7.8s; animation-delay: 0.9s;">ac_unit</span>
+      </div>
+
+      <article role="dialog" aria-modal="true" aria-labelledby="xmas-title" class="relative z-10 offer-card-enter w-full rounded-xl bg-surface border border-line overflow-hidden shadow-lg flex flex-col">
+        <!-- Large Unobstructed Festive Hero -->
+        <div class="relative h-64 bg-surface-2 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS-1Xwj2Z-1fdxBVL38pFs1rVBceMl52oewiGXhtQaNJoGpMScXLc9snSpHovLX9mdQIk9V-DF9HSOaLXZc0cYSbki_Hu5N3JbJyRJpZVO5Lk7abGBoaR9VnbHsnNCKfMhQVCC8xBjmrTwudD2QEt2WLZH2HmNMtez595BDmZxwBFXWIgF9gwonNyugBgfUl9S1eEcyLpnwgaUny3lQezEjQBhIlGuRN2OrWA7Ws2fYHL0Rpfs6gyyeJJ50bhk" alt="Christmas plum cake with berries and hot chocolate" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Concise Offer Details + Code -->
+        <div class="p-5 flex flex-col gap-3.5">
+          <div class="flex flex-col gap-0.5">
+            <p class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">Up to ₹150 · Orders above ₹249</p>
+            <h1 id="xmas-title" class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">40% OFF Plum Cakes</h1>
+          </div>
+
+          <!-- Interactive Treat Selector -->
+          
+
+          <div class="rounded-md bg-surface-2 border border-line px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              
+              <span class="font-headline text-headline-md text-ink tracking-wide" data-design-text-token="headline-md">XMAS40</span>
+            </div>
+            <button id="copy-xmas" type="button" class="inline-flex items-center gap-1 rounded-full bg-primary-soft px-3.5 py-1.5 font-label text-label-md text-on-primary-soft hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-md">Copy</span>
+            </button>
+          </div>
+
+          <a id="xmas-cta" href="../restaurant-view/RestaurantView.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 text-center font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Explore Plum Cakes</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Festive Card Switcher -->
+      <nav aria-label="Switch festive offer" class="flex items-center gap-2">
+        <a href="ChristmasOffer.html" aria-current="page" class="rounded-full bg-surface text-ink px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Christmas</a>
+        <a href="../offer-diwali/DiwaliOffer.html" class="rounded-full bg-inverse/70 text-on-inverse px-3 py-1 font-label text-label-sm hover:bg-inverse" data-design-text-token="label-sm">Diwali</a>
+        <a href="../offer-newyear/NewYearOffer.html" class="rounded-full bg-inverse/70 text-on-inverse px-3 py-1 font-label text-label-sm hover:bg-inverse" data-design-text-token="label-sm">New Year</a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-xmas');
+      const cta = document.getElementById('xmas-cta');
+      const chips = document.querySelectorAll('.treat-chip');
+
+      copyBtn.addEventListener('click', () => {
+        copyBtn.innerHTML = '<span class="material-symbols-outlined text-base" aria-hidden="true">check</span><span data-design-text-token="label-md">Copied!</span>';
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle('bg-primary-soft', active);
+            c.classList.toggle('text-on-primary-soft', active);
+            c.classList.toggle('bg-surface-2', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-line', !active);
+            c.classList.toggle('text-ink-2', !active);
+          });
+          cta.innerHTML = `<span data-design-text-token="label-lg">Explore ${chip.dataset.treat}</span>`;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

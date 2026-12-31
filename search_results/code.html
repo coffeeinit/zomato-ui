@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Search Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-3 flex items-center gap-2.5">
+      <a href="../food-delivery-home/FoodDeliveryHome.html" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-ink hover:bg-surface-2 shrink-0">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+
+      <div class="flex-1 flex items-center rounded-full bg-surface-2 border border-line px-3.5 py-2 gap-2">
+        <span class="material-symbols-outlined text-xl text-ink-2 shrink-0">search</span>
+        <input id="live-search" type="search" value="Wrap" placeholder="Search for restaurant or dish..." aria-label="Search for restaurant or dish" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-ink placeholder:text-ink-2 focus:ring-0">
+        <button id="clear-search" type="button" aria-label="Clear search" class="text-ink-2 hover:text-ink shrink-0">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin py-4 flex flex-col gap-5">
+      <!-- Quick Suggestions -->
+      <section aria-label="Popular searches" class="flex flex-col gap-2">
+        <h2 class="font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Popular</h2>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-query="Wrap" class="quick-chip rounded-full bg-inverse text-on-inverse px-3.5 py-1.5 font-label text-label-md shrink-0">Wrap</button>
+          <button type="button" data-query="Biryani" class="quick-chip rounded-full bg-surface border border-line text-ink px-3.5 py-1.5 font-label text-label-md shrink-0">Biryani</button>
+          <button type="button" data-query="Dabeli" class="quick-chip rounded-full bg-surface border border-line text-ink px-3.5 py-1.5 font-label text-label-md shrink-0">Dabeli</button>
+          <button type="button" data-query="Paneer" class="quick-chip rounded-full bg-surface border border-line text-ink px-3.5 py-1.5 font-label text-label-md shrink-0">Paneer</button>
+        </div>
+      </section>
+
+      <!-- Matching Results -->
+      <section aria-label="Search results" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">Matching dishes &amp; places</h2>
+          <span id="result-count" class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">4 results</span>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <a href="../restaurant-view/RestaurantView.html" data-tags="wrap chicken faasos rolls" class="search-card rounded-xl bg-surface border border-line p-3 flex items-center gap-3 shadow-sm hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJKMUPM7u4ydwmBiuf7jqgcnd1eNF7B0l7UhJ_Tpst2brJA2uQSUtTUQAQixkKCxf4GdwBS2ZxxxNiz4VJz9XvFUHoJGVcWpf8d2EAJ4bKnq7tASN1FKkFPe0CNvvUCv5zKzd-SvgsA-fkIoKVvdaAbICAEPWmIjnrsU2UD8_LqOYhQTP7Lq8aZRdz8lob_IGpUUzIar92H9eXIoDBPWwxYk1ulKzBuvbXSNd1YHjXqNt4cuKYx48ZfxHz" alt="Classic Chicken Wrap" class="w-16 h-16 rounded-md object-cover border border-line shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Classic Chicken Wrap</p>
+              <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Faasos · 30-35 mins</p>
+              <p class="font-label text-label-md text-ink tabular-nums mt-1" data-design-text-token="label-md">₹189</p>
+            </div>
+            <span class="rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm shrink-0">View</span>
+          </a>
+
+          <a href="../restaurant-view/RestaurantView.html" data-tags="wrap paneer roll faasos" class="search-card rounded-xl bg-surface border border-line p-3 flex items-center gap-3 shadow-sm hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhgr1gAsJOCxu1tJxnh7bZ1Jwtv7D43LPQEG9xQHQhfE2f9zJIwA_LoasRSx5WkpJEZvT79kGcOFBM2qccOUxLfxAhw12sMDkzhVa6yAVvnrEXP6BhGauy1B29F3FIb1rTdZpRxy-Trk9_cOculnNODg-a__zWPBNG0mco4k8N48OJDXjh-mrMFk5MMPozk3yctrDBhj9EV6gEk9NONUlsallAMrCGAUuaRWRVCVqTOPDukGOLYIgnHE4" alt="Paneer Tikka Roll" class="w-16 h-16 rounded-md object-cover border border-line shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Paneer Tikka Roll</p>
+              <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Faasos · 30-35 mins</p>
+              <p class="font-label text-label-md text-ink tabular-nums mt-1" data-design-text-token="label-md">₹159</p>
+            </div>
+            <span class="rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm shrink-0">View</span>
+          </a>
+
+          <a href="../restaurant-view/RestaurantView.html" data-tags="biryani behrouz chicken mughlai" class="search-card rounded-xl bg-surface border border-line p-3 flex items-center gap-3 shadow-sm hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4UrMdXz8SKXd4x_fPR5c0tZlCL1zB-bNirtckbSBeUiPpZ8fiNAGFMDPfE6Xqlq-nwlVzR0u1Mw5gVnkg5LWDkIqp9T3lp1pZaMnxfMTQsZ1wS-QEceJyTafVGuiOiwryDOfSPHaaeFwbTftb5MI-a4VLY2ajSPhsA34BmJFtpuQ9Pr33Y7MLyF8KzXlEpCRWrS3vI_el318Tc1Qeb0hWKPRgEpOeDGxNIBe6X8GWfhPYudS4-ohFSnI7hA" alt="Behrouz Biryani" class="w-16 h-16 rounded-md object-cover border border-line shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Behrouz Biryani</p>
+              <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Biryani, Mughlai · 35-40 mins</p>
+              <p class="font-label text-label-md text-ink tabular-nums mt-1" data-design-text-token="label-md">₹299</p>
+            </div>
+            <span class="rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm shrink-0">View</span>
+          </a>
+
+          <a href="../restaurant-view/RestaurantView.html" data-tags="dabeli vadapav street food shiv vilash" class="search-card rounded-xl bg-surface border border-line p-3 flex items-center gap-3 shadow-sm hover:border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJ9Hn95HegkOIUIYP-Veu5pwjI7MbfuZJpCMBIbw8ph3_7kBNaaPzEae-gf2PaC_g-LwKECkrhD-RDkublmJGNqPF5765nHdryh6FO6Hs3MevdEs1sC3ugdO4cjOHIfClq-fd8AYlQu6TA917a4_3OMzrvM7yCRZnQlSbrSu7sT6aOaBefoyHP1zppJ9qi0CVgOv4iBardZNT_8f4ckrX8zQ8KJTJO3o8PhXKpJPVzvJ0vhQ" alt="Butter Dabeli" class="w-16 h-16 rounded-md object-cover border border-line shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Butter Dabeli</p>
+              <p class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Shiv Vilash · 25 mins</p>
+              <p class="font-label text-label-md text-ink tabular-nums mt-1" data-design-text-token="label-md">₹30</p>
+            </div>
+            <span class="rounded-full bg-primary-soft text-on-primary-soft px-3 py-1 font-label text-label-sm shrink-0">View</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById('live-search');
+      const cards = document.querySelectorAll('.search-card');
+      const countEl = document.getElementById('result-count');
+      const chips = document.querySelectorAll('.quick-chip');
+
+      function filter() {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((c) => {
+          const match = !q || c.dataset.tags.includes(q) || c.textContent.toLowerCase().includes(q);
+          c.hidden = !match;
+          if (match) visible += 1;
+        });
+        countEl.textContent = `${visible} ${visible === 1 ? 'result' : 'results'}`;
+      }
+
+      input.addEventListener('input', filter);
+      document.getElementById('clear-search').addEventListener('click', () => {
+        input.value = '';
+        filter();
+      });
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          input.value = chip.dataset.query;
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle('bg-inverse', active);
+            c.classList.toggle('text-on-inverse', active);
+            c.classList.toggle('bg-surface', !active);
+            c.classList.toggle('text-ink', !active);
+          });
+          filter();
+        });
+      });
+      filter();
+    })();
+  </script>
+
+
+</body></html>

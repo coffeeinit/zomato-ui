@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col justify-between pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-3 flex items-center justify-between">
+        <h1 class="font-title text-title-lg text-ink" data-design-text-token="title-lg">Money</h1>
+        <a href="../payment-history/PaymentHistory.html" class="font-label text-label-md text-on-primary-soft hover:underline">History</a>
+      </header>
+
+      <main class="px-page-margin py-4 flex flex-col gap-5">
+        <!-- Wallet Balance Card -->
+        <section class="rounded-xl bg-inverse text-on-inverse p-5 flex flex-col gap-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-inverse/80" data-design-text-token="label-md">Breeze Wallet</span>
+            <span class="rounded-full bg-primary text-on-primary px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+          </div>
+
+          <p id="wallet-bal" class="font-display text-display-lg text-on-inverse tabular-nums" data-design-text-token="display-lg">₹420.00</p>
+
+          <div class="flex items-center gap-2">
+            <button type="button" data-add="100" class="topup-btn rounded-full bg-on-inverse/15 text-on-inverse px-3.5 py-1.5 font-label text-label-sm tabular-nums hover:bg-on-inverse/25">+ ₹100</button>
+            <button type="button" data-add="250" class="topup-btn rounded-full bg-on-inverse/15 text-on-inverse px-3.5 py-1.5 font-label text-label-sm tabular-nums hover:bg-on-inverse/25">+ ₹250</button>
+            <button type="button" data-add="500" class="topup-btn rounded-full bg-primary text-on-primary px-4 py-1.5 font-label text-label-sm tabular-nums ml-auto hover:opacity-90">+ Add ₹500</button>
+          </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="rounded-xl bg-surface border border-line divide-y divide-line overflow-hidden shadow-sm">
+          <a href="../payment-methods/PaymentMethods.html" class="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">credit_card</span>
+              </div>
+              <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Saved Cards &amp; UPI</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-ink-2">chevron_right</span>
+          </a>
+
+          <a href="../payment-history/PaymentHistory.html" class="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">receipt_long</span>
+              </div>
+              <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Payment History</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-ink-2">chevron_right</span>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface border-t border-line px-4 py-2 grid grid-cols-4 gap-1 z-20">
+      <a href="../food-delivery-home/FoodDeliveryHome.html" class="flex flex-col items-center gap-0.5 text-ink-2 py-1 hover:text-ink">
+        <span class="material-symbols-outlined text-xl">two_wheeler</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Delivery</span>
+      </a>
+      <a href="../dining/Dining.html" class="flex flex-col items-center gap-0.5 text-ink-2 py-1 hover:text-ink">
+        <span class="material-symbols-outlined text-xl">restaurant</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dining</span>
+      </a>
+      <a href="../offers/Offers.html" class="flex flex-col items-center gap-0.5 text-ink-2 py-1 hover:text-ink">
+        <span class="material-symbols-outlined text-xl">local_offer</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Offers</span>
+      </a>
+      <a href="../money/Money.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-on-primary-soft py-1">
+        <span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Money</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      let balance = 420;
+      const el = document.getElementById('wallet-bal');
+      document.querySelectorAll('.topup-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          balance += Number(btn.dataset.add);
+          el.textContent = `₹${balance.toFixed(2)}`;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

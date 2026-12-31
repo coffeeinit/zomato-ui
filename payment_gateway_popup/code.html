@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Gateway Popup — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Underlying Payment Options (Blurred Behind Gateway Popup) -->
+    <div aria-hidden="true" class="flex flex-col pointer-events-none select-none">
+      <header class="bg-surface border-b border-line px-page-margin py-3 flex items-center gap-3">
+        <span class="material-symbols-outlined text-xl text-ink">arrow_back</span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-ink">Payment Options</span>
+          <span class="font-body text-body-sm text-ink-2 tabular-nums">1 item · Total: ₹91 · Savings of ₹2</span>
+        </div>
+      </header>
+      <div class="bg-primary-soft px-page-margin py-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-xl text-on-primary-soft">percent</span>
+        <span class="font-label text-label-md text-on-primary-soft">Save upto ₹9 extra with payment offers</span>
+      </div>
+      <div class="px-page-margin py-5 flex flex-col gap-5">
+        <div class="rounded-lg bg-surface p-4 border border-line flex flex-col gap-2">
+          <span class="font-label text-label-sm text-ink-2 uppercase">Order Route</span>
+          <span class="font-title text-title-md text-ink">Shiv Vilash Dabeli &amp; Vadapav</span>
+          <span class="font-body text-body-md text-ink-2">Ambika Nagar, Kalol, Gujarat, India (238)</span>
+        </div>
+        <div class="rounded-lg bg-surface p-4 border border-line flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-ink">federal · •••••• 8818</span>
+            <span class="material-symbols-outlined text-xl text-on-primary-soft">check_circle</span>
+          </div>
+          <div class="w-full rounded-full bg-primary text-on-primary py-3 text-center font-label text-label-lg">PAY ₹91</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Blurred Backdrop + Payment Gateway Popup -->
+    <div class="fixed inset-0 z-30 max-w-md mx-auto bg-inverse/50 backdrop-blur-sm flex items-center justify-center p-page-margin">
+      <article role="dialog" aria-modal="true" aria-labelledby="gw-title" class="w-full rounded-xl bg-surface border border-line shadow-lg overflow-hidden flex flex-col">
+        <!-- Gateway Header -->
+        <div class="bg-inverse text-on-inverse px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl text-on-primary" aria-hidden="true">lock</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <h1 id="gw-title" class="font-title text-title-md text-on-inverse truncate" data-design-text-token="title-md">Razorpay Secure</h1>
+              <p class="font-body text-body-sm text-on-inverse/80 truncate" data-design-text-token="body-sm">Federal Bank · 3D Secure</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-title text-title-md text-on-inverse tabular-nums" data-design-text-token="title-md">₹91.00</span>
+            <a href="../payment-options/PaymentOptions.html" aria-label="Cancel payment" class="w-8 h-8 rounded-full bg-on-inverse/15 text-on-inverse flex items-center justify-center hover:bg-on-inverse/25">
+              <span class="material-symbols-outlined text-xl">close</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Gateway Body -->
+        <div class="p-5 flex flex-col gap-4">
+          <!-- Card & Merchant Summary -->
+          <div class="rounded-md bg-surface-2 border border-line p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="rounded-sm bg-surface border border-line px-2 py-1 font-label text-label-sm text-ink shrink-0" data-design-text-token="label-sm">VISA</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-md text-ink truncate" data-design-text-token="label-md">Federal Bank •••• 8818</span>
+                <span class="font-body text-body-sm text-ink-2 truncate" data-design-text-token="body-sm">Paying Zomato Orders</span>
+              </div>
+            </div>
+            <span class="rounded-full bg-primary-soft px-2.5 py-0.5 font-label text-label-sm text-on-primary-soft shrink-0" data-design-text-token="label-sm">Verified</span>
+          </div>
+
+          <!-- Bank OTP Verification -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="gw-otp" class="font-label text-label-md text-ink" data-design-text-token="label-md">Enter Bank OTP</label>
+              <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Sent to •••• 3210</span>
+            </div>
+            <input id="gw-otp" type="text" inputmode="numeric" maxlength="6" value="482910" aria-label="6-digit Bank OTP" class="h-12 w-full rounded-md border border-line bg-surface-2 px-4 text-center font-headline text-headline-md text-ink tracking-widest tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Valid for 04:45</span>
+              <button id="gw-resend" type="button" class="font-label text-label-md text-on-primary-soft underline">
+                <span data-design-text-token="label-md">Resend OTP</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col gap-2.5 pt-1">
+            <a href="../order-success/OrderSuccess.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 text-center font-label text-label-lg tabular-nums hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Verify &amp; Pay ₹91</span>
+            </a>
+            <a href="../payment-options/PaymentOptions.html" class="w-full text-center py-2 font-label text-label-md text-ink-2 hover:text-ink">
+              <span data-design-text-token="label-md">Cancel &amp; Choose Another Method</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Trust Footer -->
+        <footer class="border-t border-line bg-surface-2 px-4 py-2.5 flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-base text-on-primary-soft" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-sm text-ink-2" data-design-text-token="label-sm">256-bit SSL Encrypted · RBI Compliant</span>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('gw-resend').addEventListener('click', function () {
+      this.innerHTML = '<span data-design-text-token="label-md">OTP Resent</span>';
+    });
+  </script>
+
+
+</body></html>

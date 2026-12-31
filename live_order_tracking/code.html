@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Tracking — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes driverPing {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.65); opacity: 0; }
+    }
+    .driver-halo {
+      animation: driverPing 2s ease-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .driver-halo { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Full-Bleed Live Map Hero -->
+    <section aria-label="Live delivery map" class="relative h-96 w-full overflow-hidden bg-surface-2 shrink-0">
+      <!-- Crisp Vector Street Map -->
+      <svg viewBox="0 0 390 384" class="w-full h-full" aria-hidden="true">
+        <rect width="390" height="384" fill="#EDF1EF"></rect>
+
+        <!-- City Blocks & Parks -->
+        <rect x="18" y="18" width="102" height="74" rx="12" fill="#E3EAE6"></rect>
+        <rect x="148" y="18" width="114" height="74" rx="12" fill="#DCECE1"></rect>
+        <rect x="288" y="18" width="84" height="84" rx="12" fill="#E3EAE6"></rect>
+
+        <rect x="18" y="118" width="88" height="96" rx="12" fill="#DCECE1"></rect>
+        <rect x="132" y="118" width="130" height="82" rx="12" fill="#E5ECE8"></rect>
+        <rect x="288" y="128" width="84" height="88" rx="12" fill="#E3EAE6"></rect>
+
+        <rect x="18" y="238" width="114" height="86" rx="12" fill="#E5ECE8"></rect>
+        <rect x="156" y="226" width="106" height="96" rx="12" fill="#DCECE1"></rect>
+        <rect x="288" y="240" width="84" height="84" rx="12" fill="#E5ECE8"></rect>
+
+        <!-- Secondary Streets -->
+        <path d="M 0 106 L 390 106" stroke="#FFFFFF" stroke-width="8"></path>
+        <path d="M 0 226 L 390 226" stroke="#FFFFFF" stroke-width="10"></path>
+        <path d="M 122 0 L 122 384" stroke="#FFFFFF" stroke-width="8"></path>
+        <path d="M 274 0 L 274 384" stroke="#FFFFFF" stroke-width="11"></path>
+        <path d="M 198 106 L 198 226" stroke="#FFFFFF" stroke-width="6"></path>
+
+        <!-- Subtle Map Labels -->
+        <text x="156" y="162" fill="#8A9490" font-family="Figtree, sans-serif" font-size="10" font-weight="600">JP Nagar</text>
+        <text x="296" y="176" fill="#8A9490" font-family="Figtree, sans-serif" font-size="10" font-weight="600">14th Main</text>
+
+        <!-- Route Soft Glow -->
+        <path d="M 74 282 L 122 282 L 122 166 L 222 166" fill="none" stroke="#DBFCE1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+
+        <!-- Completed Route (Restaurant to Driver) -->
+        <path d="M 74 282 L 122 282 L 122 166 L 222 166" fill="none" stroke="#00A24E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+        <!-- Remaining Route (Driver to Your Location) -->
+        <path d="M 222 166 L 274 166 L 274 88 L 326 88" fill="none" stroke="#00A24E" stroke-width="4.5" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+
+      <!-- Floating Top Controls -->
+      <div class="absolute top-4 inset-x-4 flex items-center justify-between gap-2 z-10">
+        <a href="../food-delivery-home-active/FoodDeliveryHomeActive.html" aria-label="Back to home" class="w-10 h-10 rounded-full bg-surface border border-line shadow-sm flex items-center justify-center text-ink hover:bg-surface-2">
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+        </a>
+
+        <div class="rounded-full bg-inverse text-on-inverse px-3.5 py-1.5 shadow-sm flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">12 mins · 1.4 km</span>
+        </div>
+
+        <a href="../help-support/HelpSupport.html" class="rounded-full bg-surface border border-line shadow-sm px-3.5 py-2 font-label text-label-md text-ink hover:bg-surface-2">
+          Help
+        </a>
+      </div>
+
+      <!-- Restaurant Pin (Faasos) -->
+      <div class="absolute left-14 top-64 flex flex-col items-center">
+        <div class="w-8 h-8 rounded-full bg-inverse text-on-inverse flex items-center justify-center shadow-sm border-2 border-surface">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">storefront</span>
+        </div>
+        <span class="mt-1 rounded-full bg-surface border border-line px-2 py-0.5 font-label text-label-sm text-ink shadow-sm">Faasos</span>
+      </div>
+
+      <!-- Driver Pin (Coming to your location) -->
+      <div class="absolute left-52 top-36 flex flex-col items-center">
+        <div class="relative flex items-center justify-center">
+          <span class="driver-halo absolute w-12 h-12 rounded-full bg-primary"></span>
+          <div class="relative w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md border-2 border-surface">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">two_wheeler</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Your Location Pin -->
+      <div class="absolute right-10 top-16 flex flex-col items-center">
+        <div class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shadow-sm border-2 border-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">location_on</span>
+        </div>
+        <span class="mt-1 rounded-full bg-surface border border-line px-2 py-0.5 font-label text-label-sm text-ink shadow-sm">Home</span>
+      </div>
+
+      <!-- Recenter Button -->
+      <button type="button" aria-label="Recenter map" class="absolute bottom-10 right-4 w-10 h-10 rounded-full bg-surface border border-line shadow-sm flex items-center justify-center text-ink hover:bg-surface-2">
+        <span class="material-symbols-outlined text-xl">my_location</span>
+      </button>
+    </section>
+
+    <!-- Overlapping Bottom Sheet -->
+    <main class="relative -mt-6 z-10 rounded-t-xl bg-surface border-t border-line px-page-margin pt-3 pb-8 flex-1 flex flex-col gap-5 shadow-[0_-4px_20px_rgba(24,26,28,0.08)]">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-line mx-auto" aria-hidden="true"></div>
+
+      <!-- Live ETA & Status -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <p class="font-label text-label-md text-on-primary-soft" data-design-text-token="label-md">Order is on the way</p>
+            <h1 class="font-display text-display-lg-mobile text-ink tabular-nums" data-design-text-token="display-lg-mobile">12 mins</h1>
+          </div>
+          <span class="rounded-full bg-surface-2 border border-line px-3 py-1 font-label text-label-sm text-ink-2 tabular-nums" data-design-text-token="label-sm">
+            1.4 km away
+          </span>
+        </div>
+
+        <!-- Continuous Travel Progress Bar -->
+        <div class="flex flex-col gap-2">
+          <div class="w-full h-2 rounded-full bg-surface-2 overflow-hidden">
+            <div class="h-full w-2/3 rounded-full bg-primary"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <span class="font-label text-label-sm text-on-primary-soft">Confirmed</span>
+            <span class="font-label text-label-sm text-on-primary-soft">Preparing</span>
+            <span class="font-label text-label-sm text-ink">On the way</span>
+            <span class="font-label text-label-sm text-ink-2">Delivered</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Driver Details Card -->
+      <section aria-label="Driver details" class="rounded-xl bg-surface border border-line px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">two_wheeler</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <p class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Rahul Kumar</p>
+              <span class="rounded-full bg-primary-soft text-on-primary-soft px-2 py-0.5 font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+                4.9 ★
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-ink-2 truncate tabular-nums" data-design-text-token="body-sm">KA 05 MN 4821 · Delivery Partner</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" aria-label="Text driver" class="w-10 h-10 rounded-full border border-line bg-surface-2 flex items-center justify-center text-ink hover:bg-line transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl">chat</span>
+          </button>
+          <button type="button" aria-label="Call driver" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl">call</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Order Details Card -->
+      <section class="rounded-xl bg-surface-2 border border-line p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-line">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgAAqATi9h2qr5m4SeZCCmUOwvJo2J7yXLoJEhQ4POI243tBlXyXfyVg3oH-RUNekCblba9hmOsTdPv3xgne8Dy_xeTwNMcJWk7OSwQhLMESmHIHoRNLlpwzlgt_lKeEJ9EKeTUtVsyrqcyosT0ZFDjVq8aEHkdNAUN8jQQpKpZwTWIe18VTdXp6v4dAPmeM4MFE5Fw_P8y4on3uL5XpIiws5inppwhRLTpCMvjWj8Oe78dTI" alt="Faasos" class="w-11 h-11 rounded-md object-cover border border-line shrink-0">
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Faasos - Wraps, Rolls &amp; Shawarma</h2>
+              <p class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">Order #84920 · 2 items</p>
+            </div>
+          </div>
+          <a href="../your-orders/YourOrders.html" class="font-label text-label-md text-on-primary-soft hover:underline shrink-0">
+            All orders
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="rounded bg-primary-soft text-on-primary-soft px-1.5 py-0.5 font-label text-label-sm tabular-nums shrink-0">1×</span>
+              <span class="font-body text-body-md text-ink truncate" data-design-text-token="body-md">Classic Chicken Wrap</span>
+            </div>
+            <span class="font-label text-label-md text-ink tabular-nums shrink-0">₹189</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="rounded bg-primary-soft text-on-primary-soft px-1.5 py-0.5 font-label text-label-sm tabular-nums shrink-0">1×</span>
+              <span class="font-body text-body-md text-ink truncate" data-design-text-token="body-md">Paneer Tikka Roll</span>
+            </div>
+            <span class="font-label text-label-md text-ink tabular-nums shrink-0">₹159</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-on-primary-soft min-w-0">
+            <span class="material-symbols-outlined text-lg shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md truncate" data-design-text-token="label-md">Paid via UPI</span>
+          </div>
+          <span class="font-title text-title-md text-ink tabular-nums shrink-0" data-design-text-token="title-md">Total ₹348</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

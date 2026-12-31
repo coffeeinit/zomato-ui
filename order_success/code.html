@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Success — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Modal App Bar -->
+      <header class="px-page-margin py-3 flex items-center justify-between border-b border-line">
+        <a href="../food-delivery-home/FoodDeliveryHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </a>
+        <h1 class="font-title text-title-md text-ink" data-design-text-token="title-md">Order Success</h1>
+        <div class="w-9 h-9" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Content: Confirmation & Order ID only -->
+    <main class="px-page-margin py-12 flex-1 flex flex-col items-center justify-center text-center gap-5">
+      <div class="w-16 h-16 rounded-full bg-primary-soft flex items-center justify-center">
+        <span class="material-symbols-outlined text-2xl text-on-primary-soft">check_circle</span>
+      </div>
+
+      <h2 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Order Confirmed</h2>
+
+      <div class="inline-flex items-center gap-2 rounded-full bg-surface-2 border border-line px-4 py-2">
+        <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Order ID</span>
+        <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">#84920</span>
+      </div>
+    </main>
+
+    <!-- Action Bar -->
+    <footer class="px-page-margin py-4 border-t border-line bg-surface flex flex-col gap-2.5">
+      <a href="../live-order-tracking/LiveOrderTracking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="block w-full text-center rounded-full bg-primary text-on-primary py-3.5 px-6 font-label text-label-lg hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Track Order</span>
+      </a>
+      <a href="../food-delivery-home-active/FoodDeliveryHomeActive.html" class="block w-full text-center rounded-full border border-line bg-surface text-ink py-3 px-6 font-label text-label-md hover:bg-surface-2 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-md">Back to Home</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

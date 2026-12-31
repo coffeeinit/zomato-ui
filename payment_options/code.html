@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Options — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-3 flex items-center gap-3">
+      <a href="../checkout-screen/CheckoutScreen.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-ink hover:bg-surface-2 shrink-0">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <div class="flex flex-col min-w-0">
+        <h1 class="font-title text-title-md text-ink" data-design-text-token="title-md">Payment Options</h1>
+        <p class="font-body text-body-sm text-ink-2 tabular-nums truncate" data-design-text-token="body-sm">1 item · Total: ₹91 · Savings of ₹2</p>
+      </div>
+    </header>
+
+    <!-- Payment Offers Banner -->
+    <div role="region" aria-label="Payment offers" data-component-id="banner-with-action" data-component-type="banner" data-component-variant="with-action" class="bg-primary-soft px-page-margin py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-xl text-on-primary-soft shrink-0" aria-hidden="true">percent</span>
+        <p class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">Save upto ₹9 extra with payment offers</p>
+      </div>
+      <span class="material-symbols-outlined text-xl text-on-primary-soft">chevron_right</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-page-margin py-5 flex flex-col gap-5">
+      <!-- Notable Order Route: From & To Card -->
+      <section aria-label="Order delivery route" class="rounded-lg bg-surface p-4 border border-line shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Order Route</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-0.5 font-label text-label-sm text-on-primary-soft tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">schedule</span>
+            25 mins
+          </span>
+        </div>
+
+        <div class="flex items-stretch gap-3">
+          <!-- Route Connector -->
+          <div class="flex flex-col items-center py-1 shrink-0" aria-hidden="true">
+            <div class="w-8 h-8 rounded-md bg-surface-2 border border-line flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl text-ink">storefront</span>
+            </div>
+            <div class="w-0.5 flex-1 min-h-[16px] bg-line my-1"></div>
+            <div class="w-8 h-8 rounded-md bg-primary-soft border border-line flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl text-on-primary-soft">location_on</span>
+            </div>
+          </div>
+
+          <!-- From & To Addresses -->
+          <div class="flex flex-col justify-between gap-3 min-w-0 flex-1">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">From</span>
+              <p class="font-title text-title-md text-ink leading-snug" data-design-text-token="title-md">Shiv Vilash Dabeli &amp; Vadapav</p>
+              <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Station Road, Kalol</p>
+            </div>
+
+            <div class="border-t border-line pt-2.5 flex flex-col gap-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-primary-soft uppercase tracking-wider" data-design-text-token="label-sm">To · Home</span>
+                <a href="../checkout-screen/CheckoutScreen.html" class="font-label text-label-sm text-on-primary-soft underline">Change</a>
+              </div>
+              <p class="font-body text-body-md text-ink font-semibold leading-snug" data-design-text-token="body-md">Ambika Nagar, Kalol, Gujarat, India (238)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preferred Payment -->
+      <section class="flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">Preferred Payment</h2>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface p-4 border border-line flex flex-col gap-4 shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-8 rounded-sm border border-line bg-surface-2 flex items-center justify-center shrink-0">
+                <span class="font-label text-label-sm text-ink font-bold tracking-wider" data-design-text-token="label-sm">VISA</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-ink" data-design-text-token="title-md">federal</span>
+                <span class="font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">•••••• 8818</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-xl text-on-primary-soft">check_circle</span>
+          </div>
+
+          <a href="../payment-gateway-popup/PaymentGatewayPopup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary py-3 font-label text-label-lg tabular-nums text-center hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">PAY ₹91</span>
+          </a>
+
+          <p class="font-body text-body-sm text-ink-2 text-pretty" data-design-text-token="body-sm">
+            CVV is not needed for VISA cards saved as per RBI guidelines
+          </p>
+        </article>
+      </section>
+
+      <!-- UPI -->
+      <section class="flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">UPI</h2>
+        <div class="rounded-lg bg-surface p-4 border border-line shadow-sm">
+          <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon">
+            <li class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md border border-line bg-surface-2 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">add</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Add New UPI ID</span>
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">You need to have a registered UPI ID</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Credit & Debit cards -->
+      <section class="flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">Credit &amp; Debit cards</h2>
+        <div class="rounded-lg bg-surface p-4 border border-line shadow-sm">
+          <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon">
+            <li class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md border border-line bg-surface-2 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">add</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Add New Card</span>
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Save and Pay via Cards.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- More Payment Options -->
+      <section class="flex flex-col gap-2.5">
+        <h2 class="font-title text-title-md text-ink" data-design-text-token="title-md">More Payment Options</h2>
+        <div class="rounded-lg bg-surface p-4 border border-line shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md border border-line bg-surface-2 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <span class="font-title text-title-md text-ink" data-design-text-token="title-md">Wallets</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-ink-2">chevron_right</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

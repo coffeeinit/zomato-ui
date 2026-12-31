@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment History — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-2 text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-2 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-2.5 flex items-center justify-between">
+      <a href="../profile/Profile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-ink hover:bg-surface-2">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-ink" data-design-text-token="title-md">Payment History</h1>
+      <div class="w-9 h-9" aria-hidden="true"></div>
+    </header>
+
+    <main class="px-page-margin py-4 flex flex-col gap-4">
+      <!-- Dynamic Summary Card -->
+      <section class="rounded-lg bg-surface border border-line p-4 flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-ink-2 uppercase tracking-wider" data-design-text-token="label-sm">Total Paid</span>
+          <span id="total-paid-amount" class="font-headline text-headline-lg text-ink tabular-nums" data-design-text-token="headline-lg">₹705</span>
+        </div>
+        <span id="total-paid-count" class="rounded-full bg-primary-soft px-3 py-1 font-label text-label-sm text-on-primary-soft tabular-nums" data-design-text-token="label-sm">3 payments</span>
+      </section>
+
+      <!-- Method Filter Chips -->
+      <div role="tablist" aria-label="Filter by payment method" class="flex items-center gap-2">
+        <button type="button" role="tab" aria-selected="true" data-method="all" class="pay-filter rounded-full bg-inverse text-on-inverse px-3.5 py-1.5 font-label text-label-md">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-method="card" class="pay-filter rounded-full bg-surface border border-line text-ink-2 px-3.5 py-1.5 font-label text-label-md hover:text-ink">
+          <span data-design-text-token="label-md">Card</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-method="upi" class="pay-filter rounded-full bg-surface border border-line text-ink-2 px-3.5 py-1.5 font-label text-label-md hover:text-ink">
+          <span data-design-text-token="label-md">UPI</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-method="wallet" class="pay-filter rounded-full bg-surface border border-line text-ink-2 px-3.5 py-1.5 font-label text-label-md hover:text-ink">
+          <span data-design-text-token="label-md">Wallet</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Month Group: December 2026 -->
+      <section class="month-group flex flex-col gap-2.5" aria-label="December 2026 payments">
+        <button type="button" aria-expanded="true" class="month-toggle w-full flex items-center justify-between gap-2 py-1 text-left group">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-line px-3 py-1 font-label text-label-sm text-ink group-hover:bg-surface-2">
+              <span class="material-symbols-outlined text-base text-ink-2" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-sm">December 2026</span>
+            </span>
+            <span class="month-count font-body text-body-sm text-ink-2 tabular-nums" data-design-text-token="body-sm">3 payments</span>
+          </div>
+          <span class="month-chevron material-symbols-outlined text-xl text-ink-2" aria-hidden="true">expand_less</span>
+        </button>
+
+        <div class="month-rows rounded-lg bg-surface border border-line divide-y divide-line overflow-hidden">
+          <!-- Payment 1 -->
+          <article data-method="card" data-amount="465" class="pay-row flex flex-col">
+            <button type="button" aria-expanded="false" class="pay-toggle w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">credit_card</span>
+                </div>
+                <div class="flex flex-col min-w-0 gap-0.5">
+                  <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Faasos · #84920</h2>
+                  <p class="font-body text-body-sm text-ink-2 truncate tabular-nums" data-design-text-token="body-sm">VISA •••• 8818 · Today</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-col items-end gap-0.5">
+                  <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">₹465</span>
+                  <span class="rounded-full bg-primary-soft px-2 py-0.5 font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">Paid</span>
+                </div>
+                <span class="pay-chevron material-symbols-outlined text-xl text-ink-2" aria-hidden="true">expand_more</span>
+              </div>
+            </button>
+            <div class="pay-details border-t border-line bg-surface-2 px-3.5 py-3 flex flex-col gap-2" hidden>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Transaction ID</span>
+                <span class="font-label text-label-sm text-ink tabular-nums" data-design-text-token="label-sm">TXN849209941</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Paid on</span>
+                <span class="font-body text-body-sm text-ink tabular-nums" data-design-text-token="body-sm">17 Dec 2026, 2:30 PM</span>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <a href="../your-orders/YourOrders.html" class="font-label text-label-md text-on-primary-soft underline" data-design-text-token="label-md">View Order</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Payment 2 -->
+          <article data-method="upi" data-amount="145" class="pay-row flex flex-col">
+            <button type="button" aria-expanded="false" class="pay-toggle w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">qr_code_2</span>
+                </div>
+                <div class="flex flex-col min-w-0 gap-0.5">
+                  <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Shiv Vilash Dabeli · #84715</h2>
+                  <p class="font-body text-body-sm text-ink-2 truncate tabular-nums" data-design-text-token="body-sm">alex.chen@okicici · 12 Dec</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-col items-end gap-0.5">
+                  <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">₹145</span>
+                  <span class="rounded-full bg-primary-soft px-2 py-0.5 font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">Paid</span>
+                </div>
+                <span class="pay-chevron material-symbols-outlined text-xl text-ink-2" aria-hidden="true">expand_more</span>
+              </div>
+            </button>
+            <div class="pay-details border-t border-line bg-surface-2 px-3.5 py-3 flex flex-col gap-2" hidden>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Transaction ID</span>
+                <span class="font-label text-label-sm text-ink tabular-nums" data-design-text-token="label-sm">TXN847153208</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Paid on</span>
+                <span class="font-body text-body-sm text-ink tabular-nums" data-design-text-token="body-sm">12 Dec 2026, 7:15 PM</span>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <a href="../your-orders/YourOrders.html" class="font-label text-label-md text-on-primary-soft underline" data-design-text-token="label-md">View Order</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Payment 3 -->
+          <article data-method="wallet" data-amount="95" class="pay-row flex flex-col">
+            <button type="button" aria-expanded="false" class="pay-toggle w-full p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl text-ink" aria-hidden="true">account_balance_wallet</span>
+                </div>
+                <div class="flex flex-col min-w-0 gap-0.5">
+                  <h2 class="font-title text-title-md text-ink truncate" data-design-text-token="title-md">Behrouz Biryani · #84302</h2>
+                  <p class="font-body text-body-sm text-ink-2 truncate tabular-nums" data-design-text-token="body-sm">Amazon Pay · 05 Dec</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-col items-end gap-0.5">
+                  <span class="font-title text-title-md text-ink tabular-nums" data-design-text-token="title-md">₹95</span>
+                  <span class="rounded-full bg-primary-soft px-2 py-0.5 font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">Paid</span>
+                </div>
+                <span class="pay-chevron material-symbols-outlined text-xl text-ink-2" aria-hidden="true">expand_more</span>
+              </div>
+            </button>
+            <div class="pay-details border-t border-line bg-surface-2 px-3.5 py-3 flex flex-col gap-2" hidden>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Transaction ID</span>
+                <span class="font-label text-label-sm text-ink tabular-nums" data-design-text-token="label-sm">TXN843021104</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Paid on</span>
+                <span class="font-body text-body-sm text-ink tabular-nums" data-design-text-token="body-sm">05 Dec 2026, 1:40 PM</span>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <a href="../your-orders/YourOrders.html" class="font-label text-label-md text-on-primary-soft underline" data-design-text-token="label-md">View Order</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.pay-filter');
+      const groups = document.querySelectorAll('.month-group');
+      const totalAmountEl = document.getElementById('total-paid-amount');
+      const totalCountEl = document.getElementById('total-paid-count');
+
+      document.querySelectorAll('.month-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.month-group');
+          const list = group.querySelector('.month-rows');
+          const chevron = btn.querySelector('.month-chevron');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          list.hidden = expanded;
+          chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+
+      document.querySelectorAll('.pay-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.pay-row');
+          const details = row.querySelector('.pay-details');
+          const chevron = btn.querySelector('.pay-chevron');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          details.hidden = expanded;
+          chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const method = btn.dataset.method;
+          let totalAmount = 0;
+          let totalCount = 0;
+
+          filters.forEach((f) => {
+            const active = f === btn;
+            f.setAttribute('aria-selected', String(active));
+            f.classList.toggle('bg-inverse', active);
+            f.classList.toggle('text-on-inverse', active);
+            f.classList.toggle('bg-surface', !active);
+            f.classList.toggle('border', !active);
+            f.classList.toggle('border-line', !active);
+            f.classList.toggle('text-ink-2', !active);
+          });
+
+          groups.forEach((group) => {
+            const rows = group.querySelectorAll('.pay-row');
+            const monthCountEl = group.querySelector('.month-count');
+            let groupCount = 0;
+
+            rows.forEach((row) => {
+              const show = method === 'all' || row.dataset.method === method;
+              row.hidden = !show;
+              if (show) {
+                groupCount += 1;
+                totalCount += 1;
+                totalAmount += Number(row.dataset.amount || 0);
+              }
+            });
+
+            group.hidden = groupCount === 0;
+            if (monthCountEl) {
+              monthCountEl.textContent = groupCount === 1 ? '1 payment' : `${groupCount} payments`;
+            }
+          });
+
+          totalAmountEl.textContent = `₹${totalAmount}`;
+          totalCountEl.textContent = totalCount === 1 ? '1 payment' : `${totalCount} payments`;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

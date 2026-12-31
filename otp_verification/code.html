@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification — Breeze</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00A24E',
+        'on-primary': '#262626',
+        'primary-soft': '#DBFCE1',
+        'on-primary-soft': '#0A361F',
+        'secondary': '#7A72D1',
+        'on-secondary': '#141414',
+        'tertiary': '#EBA650',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#1F1F1F',
+        'warning': '#C97D00',
+        'on-warning': '#282828',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .popup-enter {
+      animation: popIn 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .popup-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-ink font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Back Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-line px-page-margin py-2.5 flex items-center justify-between">
+      <a href="../zomato-login/ZomatoLogin.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-ink hover:bg-surface-2">
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </a>
+      <span class="font-title text-title-md text-ink" data-design-text-token="title-md">OTP Verification</span>
+      <div class="w-9 h-9" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main OTP Content -->
+    <main class="px-page-margin py-8 flex-1 flex flex-col gap-6">
+      <section class="flex flex-col gap-2">
+        <h1 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Verify your number</h1>
+        <p class="font-body text-body-md text-ink-2 text-pretty" data-design-text-token="body-md">
+          We&#39;ve sent a 6-digit verification code to
+          <span class="font-label text-label-md text-ink tabular-nums" data-design-text-token="label-md">+91 98765 43210</span>
+          <a href="../zomato-login/ZomatoLogin.html" class="font-label text-label-md text-on-primary-soft underline ml-1" data-design-text-token="label-md">Change</a>
+        </p>
+      </section>
+
+      <!-- 6-Digit OTP Inputs -->
+      <form id="otp-form" class="flex flex-col gap-6" onsubmit="return false;">
+        <div class="grid grid-cols-6 gap-2.5" role="group" aria-label="6-digit OTP code">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4" class="otp-box h-12 w-full rounded-md border border-line bg-surface-2 text-center font-headline text-headline-md text-ink tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8" class="otp-box h-12 w-full rounded-md border border-line bg-surface-2 text-center font-headline text-headline-md text-ink tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" value="2" class="otp-box h-12 w-full rounded-md border border-line bg-surface-2 text-center font-headline text-headline-md text-ink tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" value="9" class="otp-box h-12 w-full rounded-md border border-line bg-surface-2 text-center font-headline text-headline-md text-ink tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" class="otp-box h-12 w-full rounded-md border border-line bg-surface-2 text-center font-headline text-headline-md text-ink tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" class="otp-box h-12 w-full rounded-md border border-line bg-surface-2 text-center font-headline text-headline-md text-ink tabular-nums focus:bg-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <!-- Resend Row -->
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">Didn&#39;t receive the code?</span>
+          <button id="resend-btn" type="button" disabled class="font-label text-label-md text-ink-2 tabular-nums disabled:opacity-70">
+            <span data-design-text-token="label-md">Resend in 28s</span>
+          </button>
+        </div>
+
+        <!-- Verify Button -->
+        <button id="verify-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary py-3.5 px-6 font-label text-label-lg hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Verify &amp; Continue</span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Simple New-User Name Popup -->
+  <div id="new-user-modal" hidden class="fixed inset-0 z-30 flex items-center justify-center p-page-margin bg-inverse/40">
+    <div role="dialog" aria-modal="true" aria-labelledby="name-modal-title" class="popup-enter w-full max-w-sm rounded-xl bg-surface border border-line p-5 flex flex-col gap-4 shadow-lg">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <h2 id="name-modal-title" class="font-headline text-headline-md text-ink" data-design-text-token="headline-md">What&#39;s your name?</h2>
+          <p class="font-body text-body-sm text-ink-2" data-design-text-token="body-sm">We&#39;ll use this on your orders.</p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close" class="inline-flex items-center justify-center w-8 h-8 -mr-1 -mt-1 rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <form id="name-form" class="flex flex-col gap-4" onsubmit="return false;">
+        <input id="user-name-input" type="text" placeholder="Enter your name" aria-label="Your name" required class="h-12 w-full rounded-md border border-line bg-surface-2 px-4 font-body text-body-md text-ink placeholder:text-ink-2 focus:bg-surface focus:border-primary focus:ring-primary">
+
+        <a id="finish-signup-btn" href="../food-delivery-home/FoodDeliveryHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-primary text-on-primary py-3 px-6 text-center font-label text-label-lg hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const boxes = Array.from(document.querySelectorAll('.otp-box'));
+      const verifyBtn = document.getElementById('verify-btn');
+      const modal = document.getElementById('new-user-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const nameInput = document.getElementById('user-name-input');
+      const resendBtn = document.getElementById('resend-btn');
+
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/\D/g, '');
+          e.target.value = val.slice(-1);
+          if (val && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+        });
+
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            boxes[idx - 1].focus();
+          }
+        });
+      });
+
+      let seconds = 28;
+      const timer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          resendBtn.disabled = false;
+          resendBtn.classList.remove('text-ink-2');
+          resendBtn.classList.add('text-on-primary-soft', 'underline');
+          resendBtn.innerHTML = '<span data-design-text-token="label-md">Resend OTP</span>';
+        } else {
+          resendBtn.innerHTML = `<span data-design-text-token="label-md">Resend in ${seconds}s</span>`;
+        }
+      }, 1000);
+
+      resendBtn.addEventListener('click', () => {
+        if (resendBtn.disabled) return;
+        resendBtn.disabled = true;
+        resendBtn.classList.remove('text-on-primary-soft', 'underline');
+        resendBtn.classList.add('text-ink-2');
+        resendBtn.innerHTML = '<span data-design-text-token="label-md">Code resent</span>';
+      });
+
+      verifyBtn.addEventListener('click', () => {
+        modal.hidden = false;
+        nameInput.focus();
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        modal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
